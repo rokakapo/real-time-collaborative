@@ -1,0 +1,322 @@
+/* Screen Share Styles */
+.screenshare-container {
+    display: flex;
+    height: 100%;
+    gap: 20px;
+}
+
+.screenshare-header {
+    margin-bottom: 15px;
+}
+
+.screenshare-sidebar {
+    width: 280px;
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    border-radius: 12px;
+    padding: 15px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    overflow-y: auto;
+}
+
+body[data-theme="light"] .screenshare-sidebar {
+    background: #f8f9fa;
+    border-color: #e8ecf1;
+}
+
+.sidebar-header {
+    font-size: 16px;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+}
+
+body[data-theme="light"] .sidebar-header {
+    color: #333;
+    border-bottom-color: #e8ecf1;
+}
+
+.screens-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.screen-item {
+    padding: 12px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s;
+    border: 2px solid transparent;
+    position: relative;
+}
+
+body[data-theme="light"] .screen-item {
+    background: white;
+    border-color: #e8ecf1;
+}
+
+.screen-item:hover {
+    background: rgba(102, 126, 234, 0.2);
+    border-color: #667eea;
+}
+
+.screen-item.active {
+    background: rgba(102, 126, 234, 0.3);
+    border-color: #667eea;
+}
+
+.screen-user {
+    font-weight: 600;
+    color: #ffffff;
+    margin-bottom: 5px;
+}
+
+body[data-theme="light"] .screen-user {
+    color: #333;
+}
+
+.screen-time {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.6);
+}
+
+body[data-theme="light"] .screen-time {
+    color: #999;
+}
+
+.screen-timer {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    background: rgba(255, 107, 107, 0.9);
+    color: white;
+    padding: 4px 8px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.screen-timer.warning {
+    background: rgba(255, 193, 7, 0.9);
+    animation: timerPulse 1s infinite;
+}
+
+@keyframes timerPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+.no-shares {
+    text-align: center;
+    color: rgba(255, 255, 255, 0.5);
+    padding: 20px;
+    font-size: 14px;
+}
+
+body[data-theme="light"] .no-shares {
+    color: #999;
+}
+
+.screen-info-overlay strong {
+    color: #4ecdc4;
+}
+
+.screenshare-main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.screenshare-controls {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.share-btn {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+#start-share-btn {
+    background: linear-gradient(135deg, #4ecdc4 0%, #44a3a0 100%);
+    color: white;
+    box-shadow: 0 4px 12px rgba(78, 205, 196, 0.3);
+}
+
+#start-share-btn:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(78, 205, 196, 0.4);
+}
+
+#start-share-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+#stop-share-btn {
+    background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%);
+    color: white;
+    box-shadow: 0 4px 12px rgba(255, 107, 107, 0.3);
+    display: none;
+}
+
+#stop-share-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(255, 107, 107, 0.4);
+}
+
+.main-screen-view {
+    flex: 1;
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    border-radius: 12px;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+}
+
+body[data-theme="light"] .main-screen-view {
+    background: #f8f9fa;
+    border-color: #e8ecf1;
+}
+
+.no-screen-placeholder {
+    text-align: center;
+    color: rgba(255, 255, 255, 0.5);
+}
+
+body[data-theme="light"] .no-screen-placeholder {
+    color: #999;
+}
+
+.no-screen-placeholder i {
+    font-size: 80px;
+    margin-bottom: 20px;
+    opacity: 0.3;
+}
+
+.no-screen-placeholder p {
+    font-size: 16px;
+}
+
+.screen-video {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: 10px;
+}
+
+.screen-info-overlay {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: rgba(0, 0, 0, 0.8);
+    color: white;
+    padding: 12px 16px;
+    border-radius: 10px;
+    font-size: 13px;
+    max-width: 250px;
+    backdrop-filter: blur(10px);
+}
+
+.viewer-count {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin-top: 5px;
+    font-weight: 600;
+}
+
+.queue-notification {
+    position: fixed;
+    top: 80px;
+    right: 20px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 15px 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(102, 126, 234, 0.4);
+    z-index: 1001;
+    animation: slideInRight 0.3s ease;
+}
+
+@keyframes slideInRight {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+.queue-position {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.queue-message {
+    font-size: 13px;
+    opacity: 0.9;
+}
+
+.limit-warning {
+    position: fixed;
+    top: 80px;
+    right: 20px;
+    background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%);
+    color: white;
+    padding: 15px 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(255, 107, 107, 0.4);
+    z-index: 1001;
+    animation: slideInRight 0.3s ease;
+}
+
+.screen-info-overlay i {
+    color: #4ecdc4;
+}
+
+@media (max-width: 768px) {
+    .screenshare-container {
+        flex-direction: column;
+    }
+    
+    .screenshare-sidebar {
+        width: 100%;
+        max-height: 200px;
+    }
+    
+    .screens-list {
+        flex-direction: row;
+        overflow-x: auto;
+    }
+    
+    .screen-item {
+        min-width: 150px;
+    }
+    
+    .screen-info-overlay {
+        font-size: 11px;
+        padding: 8px 12px;
+        max-width: 180px;
+    }
+}

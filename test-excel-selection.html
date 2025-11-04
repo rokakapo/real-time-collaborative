@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎨 اختبار تحسينات التحديد في الإكسل</title>
+    <link rel="stylesheet" href="public/excel.css">
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            margin: 0;
+        }
+        
+        .demo-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+        
+        .demo-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .demo-header h1 {
+            color: #667eea;
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+        
+        .demo-header p {
+            color: #666;
+            font-size: 16px;
+        }
+        
+        .demo-section {
+            margin-bottom: 40px;
+        }
+        
+        .demo-section h2 {
+            color: #667eea;
+            font-size: 24px;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #667eea;
+        }
+        
+        .demo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .demo-item {
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 12px;
+            border: 2px solid #e0e0e0;
+            transition: all 0.3s;
+        }
+        
+        .demo-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.2);
+            border-color: #667eea;
+        }
+        
+        .demo-item h3 {
+            color: #333;
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+        
+        .demo-item p {
+            color: #666;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+        
+        .demo-table {
+            margin-top: 20px;
+            overflow: auto;
+            max-height: 400px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        .feature-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            margin: 5px 5px 5px 0;
+        }
+        
+        .instructions {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+            padding: 20px;
+            border-radius: 12px;
+            border-right: 4px solid #667eea;
+            margin-bottom: 20px;
+        }
+        
+        .instructions h3 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+        
+        .instructions ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .instructions li {
+            padding: 8px 0;
+            color: #333;
+        }
+        
+        .instructions li::before {
+            content: "✨ ";
+            margin-left: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="demo-container">
+        <div class="demo-header">
+            <h1>🎨 تحسينات التحديد الاحترافية في الإكسل</h1>
+            <p>جرّب التأثيرات البصرية الجديدة والمحسّنة</p>
+        </div>
+        
+        <div class="instructions">
+            <h3>📖 كيفية الاستخدام:</h3>
+            <ul>
+                <li>انقر على أي خلية لتحديدها</li>
+                <li>اسحب الماوس لتحديد عدة خلايا</li>
+                <li>استخدم Shift + Click لتحديد نطاق</li>
+                <li>استخدم Ctrl + Click لتحديد خلايا متعددة</li>
+                <li>انقر على رأس العمود أو الصف لتحديد الكل</li>
+                <li>اسحب المقبض الأزرق في الزاوية للتعبئة</li>
+                <li>استخدم Ctrl+C للنسخ و Ctrl+V للصق</li>
+                <li>استخدم Ctrl+X للقص</li>
+            </ul>
+        </div>
+        
+        <div class="demo-section">
+            <h2>✨ المميزات الجديدة</h2>
+            <div class="demo-grid">
+                <div class="demo-item">
+                    <h3>🎯 تحديد محسّن</h3>
+                    <p>تدرجات لونية جميلة مع ظلال متعددة الطبقات وأنيميشن نبض سلس</p>
+                    <span class="feature-badge">تدرج لوني</span>
+                    <span class="feature-badge">ظلال 3D</span>
+                    <span class="feature-badge">أنيميشن</span>
+                </div>
+                
+                <div class="demo-item">
+                    <h3>📦 إطار التحديد</h3>
+                    <p>إطار متوهج مع خلفية شفافة وأنيميشن توهج مستمر</p>
+                    <span class="feature-badge">توهج</span>
+                    <span class="feature-badge">شفافية</span>
+                </div>
+                
+                <div class="demo-item">
+                    <h3>🎯 مقبض التعبئة</h3>
+                    <p>مقبض أكبر بتدرج لوني وأنيميشن نبض وتأثير تكبير</p>
+                    <span class="feature-badge">نبض</span>
+                    <span class="feature-badge">تكبير</span>
+                </div>
+                
+                <div class="demo-item">
+                    <h3>👁️ معاينة التعبئة</h3>
+                    <p>معاينة بحدود منقطة وخلفية شفافة مع أنيميشن</p>
+                    <span class="feature-badge">منقط</span>
+                    <span class="feature-badge">شفاف</span>
+                </div>
+                
+                <div class="demo-item">
+                    <h3>📋 النسخ واللصق</h3>
+                    <p>تأثيرات بصرية مميزة للنسخ والقص واللصق</p>
+                    <span class="feature-badge">وميض</span>
+                    <span class="feature-badge">تلاشي</span>
+                </div>
+                
+                <div class="demo-item">
+                    <h3>✏️ وضع التحرير</h3>
+                    <p>حدود فيروزية متوهجة مع أنيميشن نبض مستمر</p>
+                    <span class="feature-badge">فيروزي</span>
+                    <span class="feature-badge">متوهج</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="demo-section">
+            <h2>🎮 جدول تجريبي</h2>
+            <div class="demo-table">
+                <table class="excel-table">
+                    <thead>
+                        <tr>
+                            <th></th>
+                            <th data-col="0">A</th>
+                            <th data-col="1">B</th>
+                            <th data-col="2">C</th>
+                            <th data-col="3">D</th>
+                            <th data-col="4">E</th>
+                            <th data-col="5">F</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td data-row="0">1</td>
+                            <td data-cell-id="A1" data-row="0" data-col="0">
+                                <div class="cell-content">المنتج</div>
+                            </td>
+                            <td data-cell-id="B1" data-row="0" data-col="1">
+                                <div class="cell-content">السعر</div>
+                            </td>
+                            <td data-cell-id="C1" data-row="0" data-col="2">
+                                <div class="cell-content">الكمية</div>
+                            </td>
+                            <td data-cell-id="D1" data-row="0" data-col="3">
+                                <div class="cell-content">الإجمالي</div>
+                            </td>
+                            <td data-cell-id="E1" data-row="0" data-col="4">
+                                <div class="cell-content">الحالة</div>
+                            </td>
+                            <td data-cell-id="F1" data-row="0" data-col="5">
+                                <div class="cell-content">ملاحظات</div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td data-row="1">2</td>
+                            <td data-cell-id="A2" data-row="1" data-col="0">
+                                <div class="cell-content">لابتوب</div>
+                            </td>
+                            <td data-cell-id="B2" data-row="1" data-col="1">
+                                <div class="cell-content">5000</div>
+                            </td>
+                            <td data-cell-id="C2" data-row="1" data-col="2">
+                                <div class="cell-content">10</div>
+                            </td>
+                            <td data-cell-id="D2" data-row="1" data-col="3">
+                                <div class="cell-content">50000</div>
+                            </td>
+                            <td data-cell-id="E2" data-row="1" data-col="4">
+                                <div class="cell-content">متوفر</div>
+                            </td>
+                            <td data-cell-id="F2" data-row="1" data-col="5">
+                                <div class="cell-content">جديد</div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td data-row="2">3</td>
+                            <td data-cell-id="A3" data-row="2" data-col="0">
+                                <div class="cell-content">ماوس</div>
+                            </td>
+                            <td data-cell-id="B3" data-row="2" data-col="1">
+                                <div class="cell-content">150</div>
+                            </td>
+                            <td data-cell-id="C3" data-row="2" data-col="2">
+                                <div class="cell-content">50</div>
+                            </td>
+                            <td data-cell-id="D3" data-row="2" data-col="3">
+                                <div class="cell-content">7500</div>
+                            </td>
+                            <td data-cell-id="E3" data-row="2" data-col="4">
+                                <div class="cell-content">متوفر</div>
+                            </td>
+                            <td data-cell-id="F3" data-row="2" data-col="5">
+                                <div class="cell-content">-</div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td data-row="3">4</td>
+                            <td data-cell-id="A4" data-row="3" data-col="0">
+                                <div class="cell-content">كيبورد</div>
+                            </td>
+                            <td data-cell-id="B4" data-row="3" data-col="1">
+                                <div class="cell-content">300</div>
+                            </td>
+                            <td data-cell-id="C4" data-row="3" data-col="2">
+                                <div class="cell-content">30</div>
+                            </td>
+                            <td data-cell-id="D4" data-row="3" data-col="3">
+                                <div class="cell-content">9000</div>
+                            </td>
+                            <td data-cell-id="E4" data-row="3" data-col="4">
+                                <div class="cell-content">قليل</div>
+                            </td>
+                            <td data-cell-id="F4" data-row="3" data-col="5">
+                                <div class="cell-content">طلب جديد</div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td data-row="4">5</td>
+                            <td data-cell-id="A5" data-row="4" data-col="0">
+                                <div class="cell-content">شاشة</div>
+                            </td>
+                            <td data-cell-id="B5" data-row="4" data-col="1">
+                                <div class="cell-content">2000</div>
+                            </td>
+                            <td data-cell-id="C5" data-row="4" data-col="2">
+                                <div class="cell-content">15</div>
+                            </td>
+                            <td data-cell-id="D5" data-row="4" data-col="3">
+                                <div class="cell-content">30000</div>
+                            </td>
+                            <td data-cell-id="E5" data-row="4" data-col="4">
+                                <div class="cell-content">متوفر</div>
+                            </td>
+                            <td data-cell-id="F5" data-row="4" data-col="5">
+                                <div class="cell-content">4K</div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td data-row="5">6</td>
+                            <td data-cell-id="A6" data-row="5" data-col="0">
+                                <div class="cell-content">سماعات</div>
+                            </td>
+                            <td data-cell-id="B6" data-row="5" data-col="1">
+                                <div class="cell-content">500</div>
+                            </td>
+                            <td data-cell-id="C6" data-row="5" data-col="2">
+                                <div class="cell-content">25</div>
+                            </td>
+                            <td data-cell-id="D6" data-row="5" data-col="3">
+                                <div class="cell-content">12500</div>
+                            </td>
+                            <td data-cell-id="E6" data-row="5" data-col="4">
+                                <div class="cell-content">متوفر</div>
+                            </td>
+                            <td data-cell-id="F6" data-row="5" data-col="5">
+                                <div class="cell-content">لاسلكي</div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        
+        <div class="demo-section">
+            <h2>🎨 الألوان المستخدمة</h2>
+            <div class="demo-grid">
+                <div class="demo-item" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white;">
+                    <h3>التدرج الأساسي</h3>
+                    <p>#667eea → #764ba2</p>
+                </div>
+                <div class="demo-item" style="background: #4ecdc4; color: white;">
+                    <h3>فيروزي</h3>
+                    <p>#4ecdc4</p>
+                </div>
+                <div class="demo-item" style="background: #ff9800; color: white;">
+                    <h3>برتقالي</h3>
+                    <p>#ff9800</p>
+                </div>
+                <div class="demo-item" style="background: #4caf50; color: white;">
+                    <h3>أخضر</h3>
+                    <p>#4caf50</p>
+                </div>
+                <div class="demo-item" style="background: #ffc107; color: white;">
+                    <h3>أصفر</h3>
+                    <p>#ffc107</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Simple selection demo
+        let selectedCells = [];
+        let isSelecting = false;
+        
+        document.querySelectorAll('td[data-cell-id]').forEach(cell => {
+            cell.addEventListener('mousedown', (e) => {
+                if (e.button !== 0) return;
+                
+                if (!e.ctrlKey && !e.shiftKey) {
+                    selectedCells.forEach(c => c.classList.remove('selected', 'active-cell'));
+                    selectedCells = [];
+                }
+                
+                cell.classList.add('selected', 'active-cell');
+                selectedCells.push(cell);
+                isSelecting = true;
+                
+                // Add selection overlay
+                updateSelectionOverlay();
+            });
+            
+            cell.addEventListener('mouseenter', () => {
+                if (isSelecting) {
+                    if (!selectedCells.includes(cell)) {
+                        cell.classList.add('selected');
+                        selectedCells.push(cell);
+                        updateSelectionOverlay();
+                    }
+                }
+            });
+        });
+        
+        document.addEventListener('mouseup', () => {
+            isSelecting = false;
+        });
+        
+        function updateSelectionOverlay() {
+            // Remove old overlay
+            const oldOverlay = document.getElementById('selection-overlay');
+            if (oldOverlay) oldOverlay.remove();
+            
+            if (selectedCells.length === 0) return;
+            
+            const table = document.querySelector('.excel-table');
+            const tableRect = table.getBoundingClientRect();
+            
+            let minTop = Infinity, minLeft = Infinity, maxBottom = -Infinity, maxRight = -Infinity;
+            
+            selectedCells.forEach(cell => {
+                const rect = cell.getBoundingClientRect();
+                const top = rect.top - tableRect.top;
+                const left = rect.left - tableRect.left;
+                const bottom = rect.bottom - tableRect.top;
+                const right = rect.right - tableRect.left;
+                
+                minTop = Math.min(minTop, top);
+                minLeft = Math.min(minLeft, left);
+                maxBottom = Math.max(maxBottom, bottom);
+                maxRight = Math.max(maxRight, right);
+            });
+            
+            const overlay = document.createElement('div');
+            overlay.className = 'selection-overlay';
+            overlay.id = 'selection-overlay';
+            overlay.style.top = minTop + 'px';
+            overlay.style.left = minLeft + 'px';
+            overlay.style.width = (maxRight - minLeft) + 'px';
+            overlay.style.height = (maxBottom - minTop) + 'px';
+            
+            const fillHandle = document.createElement('div');
+            fillHandle.className = 'fill-handle';
+            overlay.appendChild(fillHandle);
+            
+            table.style.position = 'relative';
+            table.appendChild(overlay);
+        }
+        
+        // Copy/Paste demo
+        let clipboard = null;
+        
+        document.addEventListener('keydown', (e) => {
+            if (e.ctrlKey || e.metaKey) {
+                if (e.key === 'c' || e.key === 'C') {
+                    e.preventDefault();
+                    if (selectedCells.length > 0) {
+                        clipboard = selectedCells.map(c => ({
+                            id: c.dataset.cellId,
+                            content: c.querySelector('.cell-content').textContent
+                        }));
+                        
+                        selectedCells.forEach(cell => {
+                            cell.classList.add('copied');
+                            setTimeout(() => cell.classList.remove('copied'), 600);
+                        });
+                    }
+                } else if (e.key === 'x' || e.key === 'X') {
+                    e.preventDefault();
+                    if (selectedCells.length > 0) {
+                        clipboard = selectedCells.map(c => ({
+                            id: c.dataset.cellId,
+                            content: c.querySelector('.cell-content').textContent
+                        }));
+                        
+                        selectedCells.forEach(cell => {
+                            cell.classList.add('cut');
+                        });
+                    }
+                } else if (e.key === 'v' || e.key === 'V') {
+                    e.preventDefault();
+                    if (clipboard && selectedCells.length > 0) {
+                        selectedCells.forEach(cell => {
+                            cell.classList.add('pasting');
+                            setTimeout(() => cell.classList.remove('pasting'), 500);
+                        });
+                        
+                        // Remove cut class
+                        document.querySelectorAll('.cut').forEach(c => c.classList.remove('cut'));
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>

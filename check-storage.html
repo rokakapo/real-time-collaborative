@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>فحص التخزين المحلي والذاكرة</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; direction: rtl; }
+        .section { margin: 20px 0; padding: 15px; border: 1px solid #ddd; border-radius: 8px; }
+        .key { font-weight: bold; color: #667eea; }
+        .value { background: #f5f5f5; padding: 5px; border-radius: 4px; margin: 5px 0; }
+        button { padding: 10px 20px; margin: 5px; background: #667eea; color: white; border: none; border-radius: 6px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <h1>🔍 فحص التخزين المحلي والذاكرة</h1>
+    
+    <div class="section">
+        <h2>📦 localStorage</h2>
+        <div id="localStorage-content"></div>
+        <button onclick="clearLocalStorage()">مسح localStorage</button>
+    </div>
+    
+    <div class="section">
+        <h2>🍪 sessionStorage</h2>
+        <div id="sessionStorage-content"></div>
+        <button onclick="clearSessionStorage()">مسح sessionStorage</button>
+    </div>
+    
+    <div class="section">
+        <h2>🧠 متغيرات الذاكرة (إذا كانت متاحة)</h2>
+        <div id="memory-content"></div>
+    </div>
+    
+    <button onclick="refreshData()">🔄 تحديث البيانات</button>
+    
+    <script>
+        function displayStorage() {
+            // localStorage
+            const localDiv = document.getElementById('localStorage-content');
+            localDiv.innerHTML = '';
+            if (localStorage.length === 0) {
+                localDiv.innerHTML = '<p>لا توجد بيانات في localStorage</p>';
+            } else {
+                for (let i = 0; i < localStorage.length; i++) {
+                    const key = localStorage.key(i);
+                    const value = localStorage.getItem(key);
+                    localDiv.innerHTML += `
+                        <div class="key">${key}:</div>
+                        <div class="value">${value}</div>
+                    `;
+                }
+            }
+            
+            // sessionStorage
+            const sessionDiv = document.getElementById('sessionStorage-content');
+            sessionDiv.innerHTML = '';
+            if (sessionStorage.length === 0) {
+                sessionDiv.innerHTML = '<p>لا توجد بيانات في sessionStorage</p>';
+            } else {
+                for (let i = 0; i < sessionStorage.length; i++) {
+                    const key = sessionStorage.key(i);
+                    const value = sessionStorage.getItem(key);
+                    sessionDiv.innerHTML += `
+                        <div class="key">${key}:</div>
+                        <div class="value">${value}</div>
+                    `;
+                }
+            }
+            
+            // Memory variables (if accessible)
+            const memoryDiv = document.getElementById('memory-content');
+            memoryDiv.innerHTML = '';
+            
+            // Check common variables
+            const commonVars = ['currentUser', 'currentGroup', 'cells', 'sheets', 'selectedCell'];
+            let hasMemoryData = false;
+            
+            commonVars.forEach(varName => {
+                try {
+                    if (window[varName] !== undefined) {
+                        hasMemoryData = true;
+                        memoryDiv.innerHTML += `
+                            <div class="key">${varName}:</div>
+                            <div class="value">${JSON.stringify(window[varName], null, 2)}</div>
+                        `;
+                    }
+                } catch (e) {
+                    // Variable not accessible
+                }
+            });
+            
+            if (!hasMemoryData) {
+                memoryDiv.innerHTML = '<p>لا توجد متغيرات ذاكرة متاحة أو لا يمكن الوصول إليها</p>';
+            }
+        }
+        
+        function clearLocalStorage() {
+            localStorage.clear();
+            alert('تم مسح localStorage');
+            displayStorage();
+        }
+        
+        function clearSessionStorage() {
+            sessionStorage.clear();
+            alert('تم مسح sessionStorage');
+            displayStorage();
+        }
+        
+        function refreshData() {
+            displayStorage();
+        }
+        
+        // Load data on page load
+        displayStorage();
+    </script>
+</body>
+</html>

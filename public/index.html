@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>قائمة المهام التعاونية</title>
+    <link rel="icon" href="data:,">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="chat-enhanced.css">
+    <link rel="stylesheet" href="screenshare.css">
+    <link rel="stylesheet" href="ludo.css">
+    <link rel="stylesheet" href="airhockey.css">
+    <script>
+        // Check authentication immediately
+        const user = JSON.parse(localStorage.getItem('user') || 'null');
+        if (!user) {
+            window.location.href = '/auth.html';
+        }
+    </script>
+</head>
+<body style="visibility: hidden;">
+    <div class="container">
+        <h1>قائمة المهام التعاونية</h1>
+        
+        <div class="cards-grid" id="cardsGrid">
+            <div class="feature-card" data-feature="todos">
+                <div class="card-icon"><i class="fas fa-tasks"></i></div>
+                <div class="card-title">قائمة المهام</div>
+                <div class="card-description">إدارة المهام بشكل تعاوني</div>
+            </div>
+            <div class="feature-card" data-feature="drawing">
+                <div class="card-icon"><i class="fas fa-palette"></i></div>
+                <div class="card-title">لوحة الرسم</div>
+                <div class="card-description">ارسم مع فريقك</div>
+            </div>
+            <div class="feature-card" data-feature="whiteboard">
+                <div class="card-icon"><i class="fas fa-chalkboard"></i></div>
+                <div class="card-title">السبورة التفاعلية</div>
+                <div class="card-description">ملاحظات وأفكار تعاونية</div>
+            </div>
+            <div class="feature-card" data-feature="chat">
+                <div class="card-icon"><i class="fas fa-comments"></i></div>
+                <div class="card-title">الدردشة</div>
+                <div class="card-description">تواصل مع الفريق</div>
+                <span class="card-notification hidden" id="chat-notification">0</span>
+            </div>
+            <div class="feature-card" data-feature="screenshare">
+                <div class="card-icon"><i class="fas fa-desktop"></i></div>
+                <div class="card-title">مشاركة الشاشة</div>
+                <div class="card-description">شارك شاشتك مع الفريق</div>
+            </div>
+            <div class="feature-card" data-feature="games">
+                <div class="card-icon"><i class="fas fa-gamepad"></i></div>
+                <div class="card-title">الألعاب</div>
+                <div class="card-description">XO و Ludo و Air Hockey</div>
+            </div>
+            <div class="feature-card" data-feature="excel">
+                <div class="card-icon"><i class="fas fa-table"></i></div>
+                <div class="card-title">Excel التعاوني</div>
+                <div class="card-description">جداول بيانات تعاونية</div>
+            </div>
+        </div>
+        
+        <div class="platform-description">
+            <p>منصة متكاملة للعمل الجماعي توفر لك كل ما تحتاجه لإدارة مشاريعك والتواصل مع فريقك في مكان واحد. نظم مهامك، شارك أفكارك، وتعاون في الوقت الفعلي مع زملائك بسهولة وفعالية.</p>
+        </div>
+        
+        <div class="tab-content" id="todos-tab">
+            <div class="todo-input">
+                <input type="text" id="todoInput" placeholder="أضف مهمة جديدة..." maxlength="100">
+                <button id="addBtn">إضافة</button>
+            </div>
+            <div id="todo-typing-indicator" class="todo-typing-indicator"></div>
+            
+            <div class="view-switcher">
+                <button class="view-btn active" data-view="list" title="عرض القائمة"><i class="fas fa-list"></i></button>
+                <button class="view-btn" data-view="cards" title="عرض البطاقات"><i class="fas fa-th-large"></i></button>
+                <button class="view-btn" data-view="compact" title="عرض مضغوط"><i class="fas fa-bars"></i></button>
+                <button class="view-btn" data-view="kanban" title="لوحة كانبان"><i class="fas fa-columns"></i></button>
+            </div>
+            
+            <div class="todo-list view-list" id="todoList">
+                <!-- Todos will be added here -->
+            </div>
+        </div>
+        
+        <div class="tab-content" id="drawing-tab">
+            <div class="drawing-tools">
+                <div class="tool-buttons">
+                    <button class="tool-btn active" data-tool="pen" title="قلم"><i class="fas fa-pen"></i></button>
+                    <button class="tool-btn" data-tool="eraser" title="مساحة"><i class="fas fa-eraser"></i></button>
+                    <button class="tool-btn" data-tool="line" title="خط مستقيم"><i class="fas fa-minus"></i></button>
+                    <button class="tool-btn" data-tool="rect" title="مربع"><i class="fas fa-square"></i></button>
+                    <button class="tool-btn" data-tool="circle" title="دائرة"><i class="fas fa-circle"></i></button>
+                    <button class="tool-btn" data-tool="arrow" title="سهم"><i class="fas fa-arrow-right"></i></button>
+                    <button class="tool-btn" data-tool="curve" title="خط ملتوي"><i class="fas fa-wave-square"></i></button>
+                </div>
+                <input type="color" id="colorPicker" value="#000000">
+                <input type="range" id="brushSize" min="1" max="20" value="5">
+                <button id="undoBtn" title="تراجع (Ctrl+Z)"><i class="fas fa-undo"></i></button>
+                <button id="exportCanvas" title="حفظ كصورة"><i class="fas fa-download"></i></button>
+                <button id="importImage" title="رفع صورة"><i class="fas fa-upload"></i></button>
+                <button id="toggleImage" title="إخفاء/إظهار الصورة" style="display:none"><i class="fas fa-eye"></i></button>
+                <input type="file" id="importInput" accept="image/*" style="display:none">
+                <button id="clearCanvas">مسح الكل</button>
+            </div>
+            <canvas id="drawingCanvas"></canvas>
+        </div>
+        
+        <div class="tab-content" id="whiteboard-tab">
+            <div class="whiteboard-toolbar">
+                <div class="toolbar-section">
+                    <button class="wb-tool-btn active" data-tool="select" title="تحديد"><i class="fas fa-mouse-pointer"></i></button>
+                    <button class="wb-tool-btn" data-tool="sticky" title="ملاحظة لاصقة"><i class="fas fa-sticky-note"></i></button>
+                    <button class="wb-tool-btn" data-tool="arrow" title="سهم ربط"><i class="fas fa-arrow-right"></i></button>
+                    <button class="wb-tool-btn" data-tool="text" title="نص"><i class="fas fa-font"></i></button>
+                </div>
+                <div class="toolbar-section">
+                    <button id="saveTemplate" class="template-btn" title="حفظ نموذج"><i class="fas fa-save"></i></button>
+                    <button id="loadTemplate" class="template-btn" title="تحميل نموذج"><i class="fas fa-folder-open"></i></button>
+                </div>
+                <div class="toolbar-section">
+                    <button id="zoomIn" class="zoom-btn" title="تكبير"><i class="fas fa-search-plus"></i></button>
+                    <span id="zoomLevel" class="zoom-level">100%</span>
+                    <button id="zoomOut" class="zoom-btn" title="تصغير"><i class="fas fa-search-minus"></i></button>
+                    <button id="zoomReset" class="zoom-btn" title="إعادة تعيين"><i class="fas fa-redo"></i></button>
+                </div>
+                <div class="toolbar-section">
+                    <button id="clearWhiteboard" class="clear-wb-btn"><i class="fas fa-trash"></i> مسح الكل</button>
+                </div>
+            </div>
+            <div class="whiteboard-container" id="whiteboardContainer">
+                <div class="whiteboard-canvas" id="whiteboardCanvas"></div>
+            </div>
+        </div>
+        
+
+        
+
+        
+        <div class="tab-content" id="chat-tab">
+            <div class="chat-container">
+                <div class="chat-header">
+                    <button id="searchBtn" class="chat-header-btn" title="بحث"><i class="fas fa-search"></i></button>
+                    <input type="text" id="searchInput" class="search-input hidden" placeholder="بحث في الرسائل...">
+                    <div id="pinnedMessages" class="pinned-messages hidden"></div>
+                </div>
+                <div class="chat-messages" id="chatMessages">
+                    <!-- الرسائل ستظهر هنا -->
+                </div>
+                <div id="replyBar" class="reply-bar hidden">
+                    <span id="replyText"></span>
+                    <button onclick="cancelReply()">✕</button>
+                </div>
+                <div class="chat-input-container">
+                    <input type="file" id="fileInput" accept="image/*,.pdf,.doc,.docx,.txt" style="display:none">
+                    <button id="fileBtn" class="chat-btn" title="إرفاق ملف"><i class="fas fa-paperclip"></i></button>
+                    <button id="voiceBtn" class="chat-btn" title="رسالة صوتية"><i class="fas fa-microphone"></i></button>
+                    <button id="emojiBtn" class="chat-btn" title="إضافة إيموجي"><i class="fas fa-smile"></i></button>
+                    <input type="text" id="chatInput" placeholder="اكتب رسالتك هنا..." maxlength="500">
+                    <button id="sendBtn">إرسال</button>
+                </div>
+                <div id="emojiPicker" class="emoji-picker hidden"></div>
+                <div class="chat-info">
+                    <span id="typingIndicator" class="typing-indicator"></span>
+                    <span id="onlineCount" class="online-count">المتصلون: 1</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- File Preview Modal -->
+        <div id="filePreviewModal" class="file-preview-modal">
+            <div class="file-preview-content">
+                <div class="file-preview-header">
+                    <span>معاينة الملف</span>
+                    <button onclick="cancelFilePreview()">✕</button>
+                </div>
+                <div id="filePreviewContent" class="file-preview-body"></div>
+                <div class="file-preview-footer">
+                    <input type="text" id="fileCaption" placeholder="أضف نص توضيحي..." maxlength="500">
+                    <button onclick="sendFileMessage()" class="send-file-btn">إرسال</button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="tab-content" id="screenshare-tab">
+            <div class="screenshare-container">
+                <div class="screenshare-header">
+                    <button class="back-to-cards-btn" onclick="handleScreenshareBack()"><i class="fas fa-arrow-right"></i> العودة</button>
+                </div>
+                <div class="screenshare-sidebar">
+                    <div class="sidebar-header">الشاشات المشاركة</div>
+                    <div id="screens-list" class="screens-list">
+                        <div class="no-shares">لا توجد شاشات مشاركة</div>
+                    </div>
+                </div>
+                <div class="screenshare-main">
+                    <div class="screenshare-controls">
+                        <button id="start-share-btn" class="share-btn"><i class="fas fa-desktop"></i> بدء المشاركة</button>
+                        <button id="stop-share-btn" class="share-btn"><i class="fas fa-stop"></i> إيقاف المشاركة</button>
+                    </div>
+                    <div id="main-screen-view" class="main-screen-view">
+                        <div class="no-screen-placeholder">
+                            <i class="fas fa-desktop"></i>
+                            <p>اختر شاشة من القائمة للعرض</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="tab-content" id="excel-tab">
+            <iframe src="excel.html" style="width: 100%; height: 100%; border: none;"></iframe>
+        </div>
+        
+        <div class="tab-content" id="games-tab">
+            <div class="games-selector">
+                <button class="game-select-btn" data-game="tictactoe"><i class="fas fa-times-circle"></i> لعبة XO</button>
+                <button class="game-select-btn" data-game="ludo"><i class="fas fa-dice"></i> Ludo King</button>
+                <button class="game-select-btn" data-game="airhockey"><i class="fas fa-hockey-puck"></i> Air Hockey</button>
+                <button class="back-to-cards-btn" onclick="showCardsGrid()"><i class="fas fa-arrow-right"></i> العودة</button>
+            </div>
+            <div id="tictactoe-game" class="game-content" style="display:none;">
+                <div class="tictactoe-container">
+                    <div class="ttt-status" id="ttt-status">في انتظار اللاعبين...</div>
+                    <div class="ttt-board">
+                        <button class="ttt-cell" onclick="window.tttClick&&window.tttClick(0)"></button>
+                        <button class="ttt-cell" onclick="window.tttClick&&window.tttClick(1)"></button>
+                        <button class="ttt-cell" onclick="window.tttClick&&window.tttClick(2)"></button>
+                        <button class="ttt-cell" onclick="window.tttClick&&window.tttClick(3)"></button>
+                        <button class="ttt-cell" onclick="window.tttClick&&window.tttClick(4)"></button>
+                        <button class="ttt-cell" onclick="window.tttClick&&window.tttClick(5)"></button>
+                        <button class="ttt-cell" onclick="window.tttClick&&window.tttClick(6)"></button>
+                        <button class="ttt-cell" onclick="window.tttClick&&window.tttClick(7)"></button>
+                        <button class="ttt-cell" onclick="window.tttClick&&window.tttClick(8)"></button>
+                    </div>
+                    <div class="ttt-controls">
+                        <button id="join-x" class="ttt-btn" onclick="if(window.socket){window.socket.emit('tictactoe:join','X');}else{showAlert('الاتصال غير جاهز', 'fa-exclamation-triangle');}">انضم كـ X</button>
+                        <button id="join-o" class="ttt-btn" onclick="if(window.socket){window.socket.emit('tictactoe:join','O');}else{showAlert('الاتصال غير جاهز', 'fa-exclamation-triangle');}">انضم كـ O</button>
+                        <button id="ttt-reset" class="ttt-btn" onclick="window.socket&&window.socket.emit('tictactoe:reset');">إعادة اللعب</button>
+                    </div>
+                </div>
+            </div>
+            <div id="ludo-game" class="game-content" style="display:none;">
+                <div class="ludo-container">
+                    <div class="ludo-game-wrapper">
+                        <div style="display: flex; gap: 15px; align-items: center; justify-content: center;">
+                            <div class="ludo-status" id="ludo-status">في انتظار اللاعبين...</div>
+                            <button id="ludo-reset-top" class="ludo-btn" style="background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%); width: auto; padding: 12px 24px;">إعادة اللعب</button>
+                        </div>
+                        <div style="position:relative;">
+                            <div id="ludo-board" class="ludo-board"></div>
+                            <div class="ludo-piece piece-red in-home" id="red-piece-0"></div>
+                            <div class="ludo-piece piece-red in-home" id="red-piece-1"></div>
+                            <div class="ludo-piece piece-red in-home" id="red-piece-2"></div>
+                            <div class="ludo-piece piece-red in-home" id="red-piece-3"></div>
+                            <div class="ludo-piece piece-green in-home" id="green-piece-0"></div>
+                            <div class="ludo-piece piece-green in-home" id="green-piece-1"></div>
+                            <div class="ludo-piece piece-green in-home" id="green-piece-2"></div>
+                            <div class="ludo-piece piece-green in-home" id="green-piece-3"></div>
+                            <div class="ludo-piece piece-yellow in-home" id="yellow-piece-0"></div>
+                            <div class="ludo-piece piece-yellow in-home" id="yellow-piece-1"></div>
+                            <div class="ludo-piece piece-yellow in-home" id="yellow-piece-2"></div>
+                            <div class="ludo-piece piece-yellow in-home" id="yellow-piece-3"></div>
+                            <div class="ludo-piece piece-blue in-home" id="blue-piece-0"></div>
+                            <div class="ludo-piece piece-blue in-home" id="blue-piece-1"></div>
+                            <div class="ludo-piece piece-blue in-home" id="blue-piece-2"></div>
+                            <div class="ludo-piece piece-blue in-home" id="blue-piece-3"></div>
+                        </div>
+                        <div class="ludo-controls">
+                            <button id="ludo-dice" class="ludo-dice">
+                                <div class="dice-face" id="dice-face">
+                                    <span id="ludo-dice-value">?</span>
+                                </div>
+                            </button>
+                            <div class="ludo-buttons">
+                                <button id="join-red" class="ludo-btn">انضم أحمر</button>
+                                <button id="join-green" class="ludo-btn">انضم أخضر</button>
+                                <button id="join-blue" class="ludo-btn">انضم أزرق</button>
+                                <button id="join-yellow" class="ludo-btn">انضم أصفر</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div id="airhockey-game" class="game-content" style="display:none;">
+                <div class="airhockey-container">
+                    <div class="airhockey-left">
+                        <div class="airhockey-status" id="airhockey-status">في انتظار اللاعبين...</div>
+                        <div class="airhockey-controls">
+                            <button id="join-top" class="airhockey-btn join">انضم أحمر (أعلى)</button>
+                            <button id="join-bottom" class="airhockey-btn join">انضم أزرق (أسفل)</button>
+                            <button id="airhockey-reset" class="airhockey-btn reset">إعادة اللعب</button>
+                        </div>
+                    </div>
+                    <canvas id="airhockey-canvas" width="400" height="600" style="border: 4px solid #4ecdc4; border-radius: 10px; background: linear-gradient(180deg, #1a472a 0%, #1a472a 50%, #472a1a 50%, #472a1a 100%); display: block;"></canvas>
+                    <div class="airhockey-right">
+                        <div class="airhockey-score">
+                            <span>🔴 <span id="score-top">0</span></span>
+                            <span>🔵 <span id="score-bottom">0</span></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+    </div>
+    
+    <div class="status" id="status">
+        <div class="status-left">
+            <span class="online-indicator"></span>
+            <span id="connection-status">متصل</span>
+        </div>
+        <div class="status-right">
+            <button id="groups-btn" title="المجموعات"><i class="fas fa-layer-group"></i></button>
+            <button id="users-list-btn" title="المستخدمين"><i class="fas fa-user-friends"></i></button>
+            <button id="notification-settings" title="إعدادات الإشعارات"><i class="fas fa-cog"></i></button>
+            <button id="logout-btn" title="تسجيل الخروج"><i class="fas fa-right-from-bracket"></i></button>
+        </div>
+    </div>
+    
+    <!-- Cursors container -->
+    <div id="cursors"></div>
+    
+    <!-- Notifications container -->
+    <div id="notifications-container"></div>
+    
+
+
+    <!-- Users List Modal -->
+    <div id="users-modal" class="settings-modal">
+        <div class="settings-content">
+            <div class="settings-title">👥 المستخدمين</div>
+            <div style="margin-bottom: 15px; font-weight: 600; color: #4ecdc4; font-size: 14px;">المتصلون</div>
+            <div id="users-list" class="users-list">
+                <!-- قائمة المستخدمين المتصلين ستظهر هنا -->
+            </div>
+            <div style="margin: 20px 0 15px; font-weight: 600; color: rgba(255,255,255,0.5); font-size: 14px;">غير المتصلون</div>
+            <div id="offline-users-list" class="users-list">
+                <!-- قائمة المستخدمين غير المتصلين ستظهر هنا -->
+            </div>
+            <div class="settings-buttons">
+                <button class="settings-btn primary" id="users-close">إغلاق</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Settings Modal -->
+    <div id="settings-modal" class="settings-modal">
+        <div class="settings-content">
+            <div class="settings-title">⚙️ إعدادات الإشعارات</div>
+            
+            <div class="setting-item">
+                <div class="setting-label">🔊 الأصوات</div>
+                <div class="setting-toggle active" id="sound-toggle"></div>
+            </div>
+            
+            <div class="setting-item">
+                <div class="setting-label">🖥️ إشعارات سطح المكتب</div>
+                <div class="setting-toggle active" id="desktop-toggle"></div>
+            </div>
+            
+            <div class="settings-buttons">
+                <button class="settings-btn secondary" id="settings-cancel">إلغاء</button>
+                <button class="settings-btn primary" id="settings-save">حفظ</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Templates Modal -->
+    <div id="templates-modal" class="settings-modal">
+        <div class="settings-content">
+            <div class="settings-title">💾 النماذج المحفوظة</div>
+            <div id="templates-list" class="templates-list">
+                <!-- النماذج ستظهر هنا -->
+            </div>
+            <div class="settings-buttons">
+                <button class="settings-btn primary" id="templates-close">إغلاق</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Custom Alert Modal -->
+    <div id="custom-alert" class="custom-popup-modal">
+        <div class="custom-popup-content">
+            <div class="custom-popup-icon" id="alert-icon"><i class="fas fa-info-circle"></i></div>
+            <div class="custom-popup-message" id="alert-message"></div>
+            <div class="custom-popup-buttons">
+                <button class="custom-popup-btn primary" id="alert-ok">حسناً</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Custom Confirm Modal -->
+    <div id="custom-confirm" class="custom-popup-modal">
+        <div class="custom-popup-content">
+            <div class="custom-popup-icon" id="confirm-icon"><i class="fas fa-question-circle"></i></div>
+            <div class="custom-popup-message" id="confirm-message"></div>
+            <div class="custom-popup-buttons">
+                <button class="custom-popup-btn secondary" id="confirm-cancel">إلغاء</button>
+                <button class="custom-popup-btn primary" id="confirm-ok">تأكيد</button>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        console.log('🚀 Script started');
+        console.log('👤 User:', user);
+        document.body.style.visibility = 'visible';
+        window.userColor = user ? user.color : '#667eea';
+        
+        // Check current group - redirect if no group selected
+        const currentGroup = JSON.parse(localStorage.getItem('currentGroup') || 'null');
+        if (!currentGroup) {
+            window.location.href = '/groups.html';
+        } else {
+            // Typing effect for title
+            const titles = [
+                'منصة التعاون الذكية',
+                'مساحة العمل التعاونية',
+                'بيئة العمل المشتركة',
+                'فريق واحد'
+            ];
+            let titleIndex = 0;
+            let charIndex = 0;
+            let isDeleting = false;
+            const h1 = document.querySelector('h1');
+            const groupName = currentGroup.name;
+            
+            function typeEffect() {
+                const currentTitle = titles[titleIndex];
+                
+                if (isDeleting) {
+                    h1.textContent = `${currentTitle.substring(0, charIndex)} - ${groupName}`;
+                    charIndex--;
+                    
+                    if (charIndex === 0) {
+                        isDeleting = false;
+                        titleIndex = (titleIndex + 1) % titles.length;
+                        setTimeout(typeEffect, 500);
+                        return;
+                    }
+                } else {
+                    h1.textContent = `${currentTitle.substring(0, charIndex)} - ${groupName}`;
+                    charIndex++;
+                    
+                    if (charIndex > currentTitle.length) {
+                        isDeleting = true;
+                        setTimeout(typeEffect, 2000);
+                        return;
+                    }
+                }
+                
+                setTimeout(typeEffect, isDeleting ? 50 : 100);
+            }
+            
+            typeEffect();
+        }
+    </script>
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="theme-switcher.js"></script>
+    <script src="snake-animation.js"></script>
+    <script src="cards-navigation.js"></script>
+    <script>
+        // Update title visibility when returning to cards
+        window.addEventListener('showCardsGrid', () => {
+            document.querySelector('h1').style.display = 'block';
+        });
+    </script>
+    <script>
+        const socket = io();
+        window.socket = socket;
+        console.log('✅ Socket created and assigned to window:', window.socket);
+        
+        socket.on('connect', () => {
+            console.log('تم الاتصال بالخادم بنجاح. ID:', socket.id);
+            if (user && currentGroup) {
+                socket.emit('user:login', { name: user.name, color: user.color, groupId: currentGroup.id });
+                socket.emit('user:set-group', currentGroup.id);
+                const connectionStatus = document.getElementById('connection-status');
+                if (connectionStatus) {
+                    connectionStatus.textContent = `متصل كـ ${user.name}`;
+                }
+            }
+        });
+        
+        // Hide/show title based on active tab
+        const h1 = document.querySelector('h1');
+        const cardsGrid = document.getElementById('cardsGrid');
+        
+        function updateTitleVisibility() {
+            if (cardsGrid && cardsGrid.style.display !== 'none') {
+                h1.style.display = 'block';
+            } else {
+                h1.style.display = 'none';
+            }
+        }
+        
+        // Monitor tab changes
+        const observer = new MutationObserver(updateTitleVisibility);
+        if (cardsGrid) {
+            observer.observe(cardsGrid, { attributes: true, attributeFilter: ['style'] });
+        }
+        
+        updateTitleVisibility();
+        
+        socket.on('connect_error', (error) => {
+            console.error('خطأ في الاتصال:', error);
+        });
+        
+        document.getElementById('groups-btn').addEventListener('click', () => {
+            window.location.href = '/groups.html';
+        });
+        
+        document.getElementById('logout-btn').addEventListener('click', () => {
+            showConfirm('هل أنت متأكد من تسجيل الخروج؟', () => {
+                localStorage.removeItem('user');
+                localStorage.removeItem('currentGroup');
+                socket.emit('user:logout');
+                window.location.href = '/auth.html';
+            });
+        });
+        
+        // Custom Alert Function
+        window.showAlert = function(message, icon = 'fa-info-circle') {
+            const modal = document.getElementById('custom-alert');
+            const messageEl = document.getElementById('alert-message');
+            const iconEl = document.getElementById('alert-icon');
+            const okBtn = document.getElementById('alert-ok');
+            
+            messageEl.textContent = message;
+            iconEl.innerHTML = `<i class="fas ${icon}"></i>`;
+            modal.classList.add('show');
+            
+            okBtn.onclick = () => modal.classList.remove('show');
+            modal.onclick = (e) => {
+                if (e.target === modal) modal.classList.remove('show');
+            };
+        };
+        
+        // Custom Confirm Function
+        window.showConfirm = function(message, onConfirm, icon = 'fa-question-circle') {
+            const modal = document.getElementById('custom-confirm');
+            const messageEl = document.getElementById('confirm-message');
+            const iconEl = document.getElementById('confirm-icon');
+            const okBtn = document.getElementById('confirm-ok');
+            const cancelBtn = document.getElementById('confirm-cancel');
+            
+            messageEl.textContent = message;
+            iconEl.innerHTML = `<i class="fas ${icon}"></i>`;
+            modal.classList.add('show');
+            
+            okBtn.onclick = () => {
+                modal.classList.remove('show');
+                if (onConfirm) onConfirm();
+            };
+            
+            cancelBtn.onclick = () => modal.classList.remove('show');
+            modal.onclick = (e) => {
+                if (e.target === modal) modal.classList.remove('show');
+            };
+        };
+        
+        // Users list functionality
+        const connectedUsers = new Map();
+        window.connectedUsers = connectedUsers;
+        let allGroupMembers = [];
+        
+        document.getElementById('users-list-btn')?.addEventListener('click', async () => {
+            document.getElementById('users-modal').classList.add('show');
+            await loadGroupMembers();
+            updateUsersList();
+        });
+        
+        async function loadGroupMembers() {
+            if (!currentGroup) return;
+            try {
+                const response = await fetch(`/api/groups/${currentGroup.id}/members`);
+                const result = await response.json();
+                if (response.ok) {
+                    allGroupMembers = result.members || [];
+                }
+            } catch (error) {
+                console.error('Error loading group members:', error);
+            }
+        }
+        
+        document.getElementById('users-close')?.addEventListener('click', () => {
+            document.getElementById('users-modal').classList.remove('show');
+        });
+        
+        document.getElementById('templates-close')?.addEventListener('click', () => {
+            document.getElementById('templates-modal').classList.remove('show');
+        });
+        
+        socket.on('users:list', (users) => {
+            users.forEach(u => connectedUsers.set(u.id, u));
+            updateUsersList();
+        });
+        
+        socket.on('user:joined', (data) => {
+            connectedUsers.set(data.user.id, data.user);
+            updateUsersList();
+            if (window.notificationManager) {
+                window.notificationManager.userJoined(data.user.name);
+                window.notificationManager.showDesktopNotification('مستخدم جديد', `انضم ${data.user.name} إلى الجلسة`, '👤');
+            }
+        });
+        
+        socket.on('user:left', (data) => {
+            connectedUsers.delete(data.userId);
+            updateUsersList();
+            if (window.notificationManager && data.userName) {
+                window.notificationManager.userLeft(data.userName);
+            }
+        });
+        
+        // Tic-Tac-Toe events for UI update
+        // Air Hockey events
+        socket.on('airhockey:joined', (data) => {
+            console.log('🏒 Air Hockey player joined:', data);
+            if (data.userId !== socket.id) {
+                console.log('🏒 Showing challenge to other user');
+                const availableSide = data.side === 'top' ? 'bottom' : 'top';
+                const sideText = availableSide === 'top' ? 'أحمر (أعلى)' : 'أزرق (أسفل)';
+                
+                showConfirm('لاعب انضم للعبة Air Hockey. هل تريد الانضمام كـ ' + sideText + '؟', () => {
+                    socket.emit('airhockey:join', availableSide);
+                    const gamesTab = document.querySelector('[data-feature="games"]');
+                    if (gamesTab) gamesTab.click();
+                    setTimeout(() => {
+                        const airHockeyBtn = document.querySelector('[data-game="airhockey"]');
+                        if (airHockeyBtn) airHockeyBtn.click();
+                    }, 100);
+                }, 'fa-hockey-puck');
+            }
+        });
+        
+        socket.on('tictactoe:player-joined', (data) => {
+            const joinXBtn = document.getElementById('join-x');
+            const joinOBtn = document.getElementById('join-o');
+            const statusText = document.getElementById('ttt-status');
+            
+            // Update game state
+            window.tttGameState.players[data.symbol] = data.userId;
+            window.tttGameState.gameActive = window.tttGameState.players.X && window.tttGameState.players.O;
+            
+            if (data.userId === socket.id) {
+                if (joinXBtn) joinXBtn.style.display = 'none';
+                if (joinOBtn) joinOBtn.style.display = 'none';
+                if (statusText) {
+                    if (window.tttGameState.gameActive) {
+                        statusText.textContent = 'دور: ' + window.tttGameState.currentPlayer;
+                        statusText.className = 'ttt-status your-turn';
+                    } else {
+                        statusText.textContent = 'في انتظار لاعب آخر...';
+                    }
+                }
+            } else {
+                if (data.symbol === 'X' && joinXBtn) joinXBtn.style.display = 'none';
+                if (data.symbol === 'O' && joinOBtn) joinOBtn.style.display = 'none';
+                
+                // Update status if game is now active
+                if (statusText && window.tttGameState.gameActive) {
+                    statusText.textContent = 'دور: ' + window.tttGameState.currentPlayer;
+                    statusText.className = 'ttt-status';
+                }
+                
+                // Show challenge notification
+                let playerName = 'لاعب';
+                if (window.connectedUsers && window.connectedUsers.has(data.userId)) {
+                    playerName = window.connectedUsers.get(data.userId).name;
+                }
+                
+                const availableSymbol = data.symbol === 'X' ? 'O' : 'X';
+                const mySymbol = window.tttGameState.players.X === socket.id ? 'X' : (window.tttGameState.players.O === socket.id ? 'O' : null);
+                
+                if (!mySymbol) {
+                    if (window.notificationManager) {
+                        window.notificationManager.showNotification(
+                            'tictactoe',
+                            '🎮 تحدي XO',
+                            playerName + ' انضم كـ ' + data.symbol + '. اضغط للانضمام كـ ' + availableSymbol
+                        );
+                        window.notificationManager.showDesktopNotification(
+                            '🎮 تحدي XO',
+                            playerName + ' انضم كـ ' + data.symbol,
+                            '🎮'
+                        );
+                    }
+                    
+                    setTimeout(() => {
+                        showConfirm(playerName + ' انضم كـ ' + data.symbol + '. هل تريد الانضمام كـ ' + availableSymbol + '؟', () => {
+                            socket.emit('tictactoe:join', availableSymbol);
+                            const gamesTab = document.querySelector('[data-feature="games"]');
+                            if (gamesTab) gamesTab.click();
+                            setTimeout(() => {
+                                const tttBtn = document.querySelector('[data-game="tictactoe"]');
+                                if (tttBtn) tttBtn.click();
+                            }, 100);
+                        }, 'fa-gamepad');
+                    }, 500);
+                }
+            }
+        });
+        
+        socket.on('tictactoe:state', (state) => {
+            window.tttGameState = state;
+            const joinXBtn = document.getElementById('join-x');
+            const joinOBtn = document.getElementById('join-o');
+            const statusText = document.getElementById('ttt-status');
+            const cells = document.querySelectorAll('.ttt-cell');
+            
+            // Update buttons
+            if (state.players.X === socket.id || state.players.O === socket.id) {
+                if (joinXBtn) joinXBtn.style.display = 'none';
+                if (joinOBtn) joinOBtn.style.display = 'none';
+            } else {
+                if (joinXBtn) joinXBtn.style.display = state.players.X ? 'none' : 'inline-block';
+                if (joinOBtn) joinOBtn.style.display = state.players.O ? 'none' : 'inline-block';
+            }
+            
+            // Update board
+            cells.forEach((cell, i) => {
+                cell.textContent = state.board[i] || '';
+                cell.classList.remove('x', 'o');
+                if (state.board[i]) cell.classList.add(state.board[i].toLowerCase());
+            });
+            
+            // Update status
+            if (state.winner) {
+                statusText.textContent = '🎉 الفائز: ' + state.winner;
+                statusText.className = 'ttt-status winner';
+            } else if (!state.board.includes(null)) {
+                statusText.textContent = '🤝 تعادل!';
+                statusText.className = 'ttt-status draw';
+            } else if (state.gameActive) {
+                const mySymbol = state.players.X === socket.id ? 'X' : (state.players.O === socket.id ? 'O' : null);
+                const isMyTurn = mySymbol === state.currentPlayer;
+                statusText.textContent = 'دور: ' + state.currentPlayer;
+                statusText.className = isMyTurn ? 'ttt-status your-turn' : 'ttt-status';
+            } else {
+                statusText.textContent = 'في انتظار اللاعبين...';
+                statusText.className = 'ttt-status';
+            }
+        });
+        
+        socket.on('tictactoe:move', (data) => {
+            window.tttGameState.board[data.index] = data.player;
+            window.tttGameState.currentPlayer = data.nextPlayer;
+            const cells = document.querySelectorAll('.ttt-cell');
+            const statusText = document.getElementById('ttt-status');
+            if (cells[data.index]) {
+                cells[data.index].textContent = data.player;
+                cells[data.index].classList.add(data.player.toLowerCase());
+            }
+            // Don't update status if game is over
+            if (statusText && !window.tttGameState.winner) {
+                statusText.textContent = 'دور: ' + data.nextPlayer;
+            }
+        });
+        
+        socket.on('tictactoe:game-over', (data) => {
+            window.tttGameState.gameActive = false;
+            window.tttGameState.winner = data.winner;
+            const statusText = document.getElementById('ttt-status');
+            const cells = document.querySelectorAll('.ttt-cell');
+            if (data.winner) {
+                const winnerId = window.tttGameState.players[data.winner];
+                let winnerName = data.winner;
+                if (winnerId === socket.id) {
+                    winnerName = 'أنت';
+                } else if (window.connectedUsers && window.connectedUsers.has(winnerId)) {
+                    winnerName = window.connectedUsers.get(winnerId).name;
+                }
+                statusText.textContent = '🎉 الفائز: ' + winnerName + ' (' + data.winner + ')';
+                statusText.className = 'ttt-status winner';
+                if (data.winningLine) {
+                    data.winningLine.forEach(i => {
+                        cells[i].style.background = 'linear-gradient(135deg, #4ecdc4 0%, #44a3a0 100%)';
+                        cells[i].style.color = 'white';
+                    });
+                }
+            } else {
+                statusText.textContent = '🤝 تعادل!';
+                statusText.className = 'ttt-status draw';
+            }
+        });
+        
+        socket.on('tictactoe:reset', (state) => {
+            const cells = document.querySelectorAll('.ttt-cell');
+            const statusText = document.getElementById('ttt-status');
+            const joinXBtn = document.getElementById('join-x');
+            const joinOBtn = document.getElementById('join-o');
+            
+            cells.forEach(cell => {
+                cell.textContent = '';
+                cell.classList.remove('x', 'o');
+                cell.style.background = '';
+                cell.style.color = '';
+            });
+            
+            statusText.textContent = 'في انتظار اللاعبين...';
+            statusText.className = 'ttt-status';
+            
+            if (state.players.X === socket.id || state.players.O === socket.id) {
+                joinXBtn.style.display = 'none';
+                joinOBtn.style.display = 'none';
+            } else {
+                joinXBtn.style.display = state.players.X ? 'none' : 'inline-block';
+                joinOBtn.style.display = state.players.O ? 'none' : 'inline-block';
+            }
+        });
+        
+        function updateUsersList() {
+            const usersList = document.getElementById('users-list');
+            const offlineUsersList = document.getElementById('offline-users-list');
+            if (!usersList || !offlineUsersList) return;
+            
+            usersList.innerHTML = `
+                <div class="users-toggle-all" onclick="toggleAllCursorsFromList()">
+                    <span id="toggle-all-text">${window.hideAllCursors ? 'إظهار مؤشر الكل' : 'إخفاء مؤشر الكل'}</span>
+                </div>
+            `;
+            offlineUsersList.innerHTML = '';
+            
+            const connectedIds = new Set();
+            
+            if (user) {
+                usersList.appendChild(createUserItem(user, true, true));
+                connectedIds.add(user.id);
+            }
+            
+            connectedUsers.forEach(u => {
+                if (u.id !== socket.id) {
+                    usersList.appendChild(createUserItem(u, false, true));
+                    connectedIds.add(u.id);
+                }
+            });
+            
+            allGroupMembers.forEach(member => {
+                if (!connectedIds.has(member.id)) {
+                    offlineUsersList.appendChild(createUserItem(member, false, false));
+                }
+            });
+            
+            if (offlineUsersList.children.length === 0) {
+                offlineUsersList.innerHTML = '<div style="text-align: center; color: rgba(255,255,255,0.4); padding: 10px; font-size: 13px;">لا يوجد مستخدمين غير متصلين</div>';
+            }
+        }
+        
+        window.updateUsersList = updateUsersList;
+        
+        function createUserItem(u, isCurrent, isOnline) {
+            const div = document.createElement('div');
+            div.className = 'user-item';
+            div.style.borderRightColor = u.color || '#667eea';
+            if (!isOnline) div.style.opacity = '0.6';
+            
+            const isHidden = window.hiddenCursors && window.hiddenCursors.has(u.id);
+            let btnText;
+            if (window.hideAllCursors) {
+                btnText = isHidden ? 'إخفاء' : 'إظهار';
+            } else {
+                btnText = isHidden ? 'إظهار' : 'إخفاء';
+            }
+            
+            div.innerHTML = `
+                <div class="user-avatar" style="background-color: ${u.color || '#667eea'}">${u.name.charAt(0).toUpperCase()}</div>
+                <div class="user-info">
+                    <div class="user-name">${u.name}${isCurrent ? ' (أنت)' : ''}</div>
+                    <div class="user-status ${isOnline ? 'online' : 'offline'}">${isOnline ? 'متصل' : 'غير متصل'}</div>
+                </div>
+                ${!isCurrent && isOnline ? `<button class="user-toggle-btn" onclick="toggleCursorFromList('${u.id}')" id="user-toggle-${u.id}">${btnText}</button>` : ''}
+            `;
+            return div;
+        }
+        
+        window.toggleCursorFromList = function(userId) {
+            if (window.hiddenCursors.has(userId)) {
+                window.hiddenCursors.delete(userId);
+            } else {
+                window.hiddenCursors.add(userId);
+            }
+            
+            const cursor = document.getElementById(`cursor-${userId}`);
+            if (cursor) {
+                const shouldShow = window.hideAllCursors ? window.hiddenCursors.has(userId) : !window.hiddenCursors.has(userId);
+                cursor.style.display = shouldShow ? 'flex' : 'none';
+            }
+            
+            if (window.updateToggleButtons) window.updateToggleButtons(userId);
+            if (window.saveCursorSettings) window.saveCursorSettings();
+        };
+        
+        window.toggleAllCursorsFromList = function() {
+            window.toggleAllCursors();
+        };
+        
+        // Tic-Tac-Toe game state
+        window.tttGameState = { players: {}, currentPlayer: 'X', board: Array(9).fill(null), gameActive: false };
+        
+        // Tic-Tac-Toe cell click
+        window.tttClick = function(index) {
+            if (!window.tttGameState.gameActive || window.tttGameState.board[index]) return;
+            const mySymbol = window.tttGameState.players.X === socket.id ? 'X' : (window.tttGameState.players.O === socket.id ? 'O' : null);
+            if (mySymbol && mySymbol === window.tttGameState.currentPlayer) {
+                socket.emit('tictactoe:move', { index, player: mySymbol });
+            }
+        };
+        
+        // Request game state when opening game
+        window.addEventListener('tictactoe-tab-opened', () => {
+            socket.emit('tictactoe:get-state');
+        });
+    </script>
+    <script src="notifications.js"></script>
+    <script src="script.js"></script>
+    <script src="mobile-drag.js"></script>
+    <script src="drawing.js"></script>
+    <script src="whiteboard.js"></script>
+    <script src="chat.js"></script>
+    <script src="tictactoe.js"></script>
+    <script src="ludo-paths.js"></script>
+    <script src="ludo.js"></script>
+    <script src="airhockey.js"></script>
+    <script src="screenshare.js"></script>
+    <script src="performance-optimizer.js"></script>
+    <script>
+        // File caption enter key
+        document.getElementById('fileCaption')?.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') sendFileMessage();
+        });
+    </script>
+</body>
+</html>

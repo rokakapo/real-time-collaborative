@@ -1,0 +1,116 @@
+.airhockey-container {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 30px;
+    padding: 20px;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.airhockey-left {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    min-width: 200px;
+}
+
+.airhockey-right {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    min-width: 200px;
+}
+
+.airhockey-canvas {
+    border: 4px solid #4ecdc4;
+    border-radius: 10px;
+    background: linear-gradient(180deg, #1a472a 0%, #1a472a 50%, #472a1a 50%, #472a1a 100%);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+    cursor: none;
+}
+
+.airhockey-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.airhockey-btn {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-family: 'Cairo', sans-serif;
+}
+
+.airhockey-btn.join {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+}
+
+.airhockey-btn.reset {
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    color: white;
+}
+
+.airhockey-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+.airhockey-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.airhockey-status {
+    font-size: 18px;
+    font-weight: 700;
+    padding: 15px 20px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    text-align: center;
+}
+
+.airhockey-score {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    font-size: 28px;
+    font-weight: 800;
+    color: #4ecdc4;
+}
+
+.airhockey-score span {
+    padding: 15px 25px;
+    background: rgba(78, 205, 196, 0.1);
+    border-radius: 8px;
+    text-align: center;
+}
+
+@media (max-width: 1024px) {
+    .airhockey-container {
+        flex-direction: column;
+    }
+    
+    .airhockey-left, .airhockey-right {
+        width: 100%;
+    }
+    
+    .airhockey-controls {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    
+    .airhockey-score {
+        flex-direction: row;
+    }
+}

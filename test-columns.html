@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Columns</title>
+</head>
+<body>
+    <h2>اختبار الأعمدة</h2>
+    <div id="results"></div>
+    
+    <script>
+        // Get column name (A, B, C, ..., Z, AA, AB, ...)
+        function getColumnName(col) {
+            let name = '';
+            col++; // Convert 0-based to 1-based
+            while (col > 0) {
+                col--; // Adjust for 0-based modulo
+                name = String.fromCharCode(65 + (col % 26)) + name;
+                col = Math.floor(col / 26);
+            }
+            return name;
+        }
+
+        // Parse cell ID
+        function parseCellId(cellId) {
+            const match = cellId.match(/^([A-Z]+)(\d+)$/);
+            if (!match) return null;
+            
+            let col = 0;
+            const letters = match[1];
+            for (let i = 0; i < letters.length; i++) {
+                col = col * 26 + (letters.charCodeAt(i) - 64);
+            }
+            col--; // Convert to 0-based
+            
+            const row = parseInt(match[2]) - 1;
+            return { row, col };
+        }
+
+        // Test
+        const results = document.getElementById('results');
+        let html = '<table border="1" style="border-collapse: collapse;"><tr><th>Index</th><th>Column Name</th><th>Parse Back</th><th>Status</th></tr>';
+        
+        for (let i = 0; i < 30; i++) {
+            const name = getColumnName(i);
+            const parsed = parseCellId(name + '1');
+            const status = parsed && parsed.col === i ? '✅' : '❌';
+            html += `<tr><td>${i}</td><td>${name}</td><td>${parsed ? parsed.col : 'null'}</td><td>${status}</td></tr>`;
+        }
+        
+        html += '</table>';
+        results.innerHTML = html;
+    </script>
+</body>
+</html>

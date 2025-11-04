@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>تسجيل الدخول</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #000000;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      gap: 20px;
+    }
+    .container {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      padding: 45px;
+      border-radius: 20px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+      width: 90%;
+      max-width: 420px;
+      position: relative;
+      z-index: 1;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+    h1 {
+      text-align: center;
+      color: #ffffff;
+      margin-bottom: 30px;
+      font-weight: 700;
+      font-size: 28px;
+    }
+    .form-group {
+      margin-bottom: 20px;
+    }
+    label {
+      display: block;
+      margin-bottom: 5px;
+      color: #ffffff;
+      font-weight: 500;
+    }
+    input {
+      width: 100%;
+      padding: 14px;
+      border: 2px solid rgba(255, 255, 255, 0.2);
+      border-radius: 12px;
+      font-size: 15px;
+      transition: all 0.3s;
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+    }
+    input::placeholder {
+      color: rgba(255, 255, 255, 0.5);
+    }
+    input:focus {
+      outline: none;
+      border-color: #667eea;
+      background: rgba(255, 255, 255, 0.15);
+      box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.3);
+    }
+    button {
+      width: 100%;
+      padding: 14px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      border: none;
+      border-radius: 12px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+      box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+    }
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(102, 126, 234, 0.4);
+    }
+    .toggle {
+      text-align: center;
+      margin-top: 20px;
+      color: rgba(255, 255, 255, 0.7);
+    }
+    .toggle a {
+      color: #667eea;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .error {
+      background: rgba(255, 107, 107, 0.2);
+      color: #ff6b6b;
+      padding: 10px;
+      border-radius: 8px;
+      margin-bottom: 15px;
+      display: none;
+      border: 1px solid rgba(255, 107, 107, 0.3);
+    }
+    .success {
+      background: rgba(78, 205, 196, 0.2);
+      color: #4ecdc4;
+      padding: 10px;
+      border-radius: 8px;
+      margin-bottom: 15px;
+      display: none;
+      border: 1px solid rgba(78, 205, 196, 0.3);
+    }
+    .main-title {
+      text-align: center;
+      color: #ffffff;
+      margin-bottom: 0;
+      font-size: 2.5rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      position: relative;
+      z-index: 1;
+      min-height: 60px;
+    }
+  </style>
+</head>
+<body>
+  <div style="text-align: center;">
+    <h1 class="main-title" id="mainTitle"></h1>
+  </div>
+  <div class="container">
+    <h1 id="title">تسجيل الدخول</h1>
+    <div class="error" id="error"></div>
+    <div class="success" id="success"></div>
+    
+    <form id="authForm">
+      <div class="form-group" id="nameGroup" style="display: none;">
+        <label for="name">الاسم</label>
+        <input type="text" id="name" placeholder="أدخل اسمك">
+      </div>
+      
+      <div class="form-group">
+        <label for="email">البريد الإلكتروني</label>
+        <input type="email" id="email" required placeholder="example@email.com">
+      </div>
+      
+      <div class="form-group">
+        <label for="password">كلمة المرور</label>
+        <input type="password" id="password" required placeholder="••••••••">
+      </div>
+      
+      <button type="submit" id="submitBtn">دخول</button>
+    </form>
+    
+    <div class="toggle">
+      <span id="toggleText">ليس لديك حساب؟</span>
+      <a href="#" id="toggleLink">إنشاء حساب</a>
+    </div>
+  </div>
+
+  <script>
+    let isSignup = false;
+    const form = document.getElementById('authForm');
+    const title = document.getElementById('title');
+    const nameGroup = document.getElementById('nameGroup');
+    const nameInput = document.getElementById('name');
+    const emailInput = document.getElementById('email');
+    const passwordInput = document.getElementById('password');
+    const submitBtn = document.getElementById('submitBtn');
+    const toggleText = document.getElementById('toggleText');
+    const toggleLink = document.getElementById('toggleLink');
+    const errorDiv = document.getElementById('error');
+    const successDiv = document.getElementById('success');
+
+    toggleLink.addEventListener('click', (e) => {
+      e.preventDefault();
+      isSignup = !isSignup;
+      
+      if (isSignup) {
+        title.textContent = 'إنشاء حساب جديد';
+        nameGroup.style.display = 'block';
+        nameInput.required = true;
+        submitBtn.textContent = 'إنشاء حساب';
+        toggleText.textContent = 'لديك حساب؟';
+        toggleLink.textContent = 'تسجيل الدخول';
+      } else {
+        title.textContent = 'تسجيل الدخول';
+        nameGroup.style.display = 'none';
+        nameInput.required = false;
+        submitBtn.textContent = 'دخول';
+        toggleText.textContent = 'ليس لديك حساب؟';
+        toggleLink.textContent = 'إنشاء حساب';
+      }
+      
+      errorDiv.style.display = 'none';
+      successDiv.style.display = 'none';
+    });
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      errorDiv.style.display = 'none';
+      successDiv.style.display = 'none';
+      
+      const endpoint = isSignup ? '/api/signup' : '/api/login';
+      const data = {
+        email: emailInput.value,
+        password: passwordInput.value
+      };
+      
+      if (isSignup) {
+        data.name = nameInput.value;
+      }
+      
+      try {
+        const response = await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(data)
+        });
+        
+        const result = await response.json();
+        
+        if (response.ok) {
+          localStorage.setItem('user', JSON.stringify(result.user));
+          successDiv.textContent = isSignup ? 'تم إنشاء الحساب بنجاح!' : 'تم تسجيل الدخول بنجاح!';
+          successDiv.style.display = 'block';
+          setTimeout(() => {
+            window.location.href = '/';
+          }, 1000);
+        } else {
+          errorDiv.textContent = result.error;
+          errorDiv.style.display = 'block';
+        }
+      } catch (error) {
+        errorDiv.textContent = 'خطأ في الاتصال بالخادم';
+        errorDiv.style.display = 'block';
+      }
+    });
+  </script>
+  
+  <script>
+    const texts = [
+      'مساحة العمل التعاونية',
+      'إدارة المهام في الوقت الفعلي',
+      'دردشة ورسم تعاوني',
+      'العمل الجماعي المتزامن'
+    ];
+    let textIndex = 0;
+    let charIndex = 0;
+    let isDeleting = false;
+    const mainTitle = document.getElementById('mainTitle');
+    
+    function typeWriter() {
+      const currentText = texts[textIndex];
+      
+      if (isDeleting) {
+        mainTitle.textContent = currentText.substring(0, charIndex - 1);
+        charIndex--;
+      } else {
+        mainTitle.textContent = currentText.substring(0, charIndex + 1);
+        charIndex++;
+      }
+      
+      let speed = isDeleting ? 50 : 100;
+      
+      if (!isDeleting && charIndex === currentText.length) {
+        speed = 2000;
+        isDeleting = true;
+      } else if (isDeleting && charIndex === 0) {
+        isDeleting = false;
+        textIndex = (textIndex + 1) % texts.length;
+        speed = 500;
+      }
+      
+      setTimeout(typeWriter, speed);
+    }
+    
+    typeWriter();
+  </script>
+  
+  <script src="snake-animation.js"></script>
+</body>
+</html>

@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>المجموعات</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Cairo', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #000000;
+      min-height: 100vh;
+      padding: 20px;
+      position: relative;
+    }
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+    h1 {
+      color: white;
+      text-align: center;
+      margin-bottom: 30px;
+      font-weight: 700;
+      font-size: 2.5rem;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.2);
+      position: relative;
+      z-index: 1;
+      font-family: 'Cairo', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    .actions {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .actions button {
+      flex: 1;
+      padding: 14px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      border: none;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+      box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+      font-family: 'Cairo', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    .actions button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+    }
+    .groups-list {
+      display: grid;
+      gap: 15px;
+    }
+    .group-card {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      padding: 24px;
+      border-radius: 15px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+      cursor: pointer;
+      transition: all 0.3s;
+      border: 2px solid rgba(255, 255, 255, 0.2);
+    }
+    .group-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+    }
+    .group-name {
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 10px;
+      color: #ffffff;
+    }
+    .group-info {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: rgba(255, 255, 255, 0.6);
+      font-size: 14px;
+    }
+    .group-admin {
+      color: #667eea;
+      font-weight: 500;
+    }
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.5);
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+    }
+    .modal.show {
+      display: flex;
+    }
+    .modal-content {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      padding: 35px;
+      border-radius: 20px;
+      width: 90%;
+      max-width: 420px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+    .modal-title {
+      font-size: 20px;
+      font-weight: 600;
+      margin-bottom: 20px;
+      text-align: center;
+      color: #ffffff;
+    }
+    input {
+      width: 100%;
+      padding: 14px;
+      border: 2px solid rgba(255, 255, 255, 0.2);
+      border-radius: 12px;
+      font-size: 15px;
+      margin-bottom: 15px;
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+      transition: all 0.3s;
+    }
+    input::placeholder {
+      color: rgba(255, 255, 255, 0.5);
+      font-family: 'Cairo', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    input:focus {
+      outline: none;
+      border-color: #667eea;
+      background: rgba(255, 255, 255, 0.15);
+      box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.3);
+    }
+    .modal-buttons {
+      display: flex;
+      gap: 10px;
+    }
+    .modal-buttons button {
+      flex: 1;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(102, 126, 234, 0.4);
+    }
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+    .error {
+      background: rgba(255, 107, 107, 0.2);
+      color: #ff6b6b;
+      padding: 10px;
+      border-radius: 8px;
+      margin-bottom: 15px;
+      display: none;
+      border: 1px solid rgba(255, 107, 107, 0.3);
+    }
+    .invite-code {
+      background: rgba(255, 255, 255, 0.05);
+      padding: 15px;
+      border-radius: 8px;
+      text-align: center;
+      margin: 15px 0;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .invite-code > div:first-child {
+      color: rgba(255, 255, 255, 0.7);
+    }
+    .invite-code-text {
+      font-size: 24px;
+      font-weight: 700;
+      color: #667eea;
+      letter-spacing: 2px;
+    }
+    .copy-btn {
+      margin-top: 10px;
+      padding: 8px 20px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.3s;
+      box-shadow: 0 2px 8px rgba(102, 126, 234, 0.3);
+    }
+    .copy-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1><i class="fas fa-users"></i> المجموعات</h1>
+    
+    <div class="actions">
+      <button onclick="showCreateModal()"><i class="fas fa-plus"></i> إنشاء مجموعة</button>
+    </div>
+    
+    <div style="display: flex; gap: 10px; margin-bottom: 20px;">
+      <input type="text" id="quickInviteCode" placeholder="أدخل كود الدعوة للانضمام" maxlength="10" style="flex: 1; margin-bottom: 0;">
+      <button onclick="quickJoinGroup()" style="padding: 14px 30px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border: none; border-radius: 12px; font-size: 15px; font-weight: 600; cursor: pointer; box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3); white-space: nowrap; font-family: 'Cairo', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;"><i class="fas fa-user-plus"></i> انضمام</button>
+    </div>
+    
+    <div class="groups-list" id="groupsList"></div>
+  </div>
+
+  <!-- Create Group Modal -->
+  <div class="modal" id="createModal">
+    <div class="modal-content">
+      <div class="modal-title">إنشاء مجموعة جديدة</div>
+      <div class="error" id="createError"></div>
+      <input type="text" id="groupName" placeholder="اسم المجموعة" maxlength="50">
+      <div class="modal-buttons">
+        <button class="btn-secondary" onclick="closeCreateModal()">إلغاء</button>
+        <button class="btn-primary" onclick="createGroup()">إنشاء</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Join Group Modal -->
+  <div class="modal" id="joinModal">
+    <div class="modal-content">
+      <div class="modal-title">الانضمام لمجموعة</div>
+      <div class="error" id="joinError"></div>
+      <input type="text" id="inviteCode" placeholder="كود الدعوة" maxlength="10">
+      <div class="modal-buttons">
+        <button class="btn-secondary" onclick="closeJoinModal()">إلغاء</button>
+        <button class="btn-primary" onclick="joinGroup()">انضمام</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Group Info Modal -->
+  <div class="modal" id="infoModal">
+    <div class="modal-content">
+      <div class="modal-title" id="infoGroupName"></div>
+      <div class="invite-code">
+        <div>كود الدعوة:</div>
+        <div class="invite-code-text" id="infoInviteCode"></div>
+        <button class="copy-btn" onclick="copyInviteCode()"><i class="fas fa-copy"></i> نسخ</button>
+      </div>
+      <div class="modal-buttons">
+        <button class="btn-secondary" onclick="closeInfoModal()">إغلاق</button>
+        <button class="btn-primary" onclick="openGroup()">فتح المجموعة</button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Transfer Admin Modal -->
+  <div class="modal" id="transferModal">
+    <div class="modal-content">
+      <div class="modal-title">تحويل المسؤولية</div>
+      <p style="color: rgba(255, 255, 255, 0.8); margin-bottom: 15px; text-align: center;">يجب تحويل المسؤولية لعضو آخر قبل حذف المجموعة</p>
+      <div id="membersList" style="max-height: 200px; overflow-y: auto; margin-bottom: 15px;"></div>
+      <div class="modal-buttons">
+        <button class="btn-secondary" onclick="closeTransferModal()">إلغاء</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const user = JSON.parse(localStorage.getItem('user') || 'null');
+    if (!user) {
+      window.location.href = '/auth.html';
+    }
+
+    let selectedGroup = null;
+
+    async function loadGroups() {
+      try {
+        const response = await fetch(`/api/groups/${user.id}`);
+        const result = await response.json();
+        
+        if (response.ok) {
+          displayGroups(result.groups);
+        }
+      } catch (error) {
+        console.error('Error loading groups:', error);
+      }
+    }
+
+    function displayGroups(groups) {
+      const list = document.getElementById('groupsList');
+      list.innerHTML = '';
+      
+      if (groups.length === 0) {
+        list.innerHTML = '<div style="text-align: center; color: white; padding: 40px;">لا توجد مجموعات. قم بإنشاء مجموعة جديدة أو انضم لمجموعة موجودة.</div>';
+        return;
+      }
+      
+      groups.forEach(group => {
+        const card = document.createElement('div');
+        card.className = 'group-card';
+        card.style.cursor = 'default';
+        const groupData = {id: group.id, name: group.name, invite_code: group.invite_code, admin_id: group.admin_id, created_at: group.created_at};
+        card.onclick = () => {
+          selectedGroup = groupData;
+          openGroup();
+        };
+        card.style.cursor = 'pointer';
+        card.innerHTML = `
+          <div class="group-name">${group.name}</div>
+          <div style="display: flex; align-items: center; gap: 8px; margin: 8px 0;">
+            <span style="color: rgba(255, 255, 255, 0.6); font-size: 12px;">كود الدعوة:</span>
+            <span style="color: #667eea; font-weight: 600; font-size: 14px; letter-spacing: 1px;">${group.invite_code}</span>
+            <button id="copy-${group.id}" style="padding: 4px 10px; background: rgba(102, 126, 234, 0.2); color: #667eea; border: 1px solid rgba(102, 126, 234, 0.3); border-radius: 6px; cursor: pointer; font-size: 12px; font-family: 'Cairo', sans-serif; transition: all 0.3s;"><i class="fas fa-copy"></i></button>
+          </div>
+          <div class="group-info" style="display: flex; justify-content: space-between; align-items: center; gap: 10px;">
+            <div style="display: flex; gap: 15px; align-items: center;">
+              <span>${group.admin_id === user.id ? '<span class="group-admin">👑 أنت المسؤول</span>' : 'عضو'}</span>
+              <span style="display: flex; align-items: center; gap: 5px;"><i class="fas fa-users" style="font-size: 12px;"></i> ${group.members_count || 0}</span>
+              <span>${new Date(group.created_at).toLocaleDateString('ar')}</span>
+            </div>
+            ${group.admin_id === user.id ? `<button id="delete-${group.id}" style="padding: 6px 12px; background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%); color: white; border: none; border-radius: 6px; cursor: pointer; font-size: 13px; font-weight: 600; font-family: 'Cairo', sans-serif; transition: all 0.3s; box-shadow: 0 2px 6px rgba(255, 107, 107, 0.3);" onmouseover="this.style.transform='translateY(-2px)'; this.style.boxShadow='0 4px 10px rgba(255, 107, 107, 0.4)';" onmouseout="this.style.transform=''; this.style.boxShadow='0 2px 6px rgba(255, 107, 107, 0.3)';"><i class="fas fa-trash"></i> حذف</button>` : ''}
+          </div>
+        `;
+        setTimeout(() => {
+          const copyBtn = document.getElementById(`copy-${group.id}`);
+          if (copyBtn) {
+            copyBtn.onclick = (e) => {
+              e.stopPropagation();
+              navigator.clipboard.writeText(group.invite_code);
+              copyBtn.innerHTML = '<i class="fas fa-check"></i>';
+              setTimeout(() => {
+                copyBtn.innerHTML = '<i class="fas fa-copy"></i>';
+              }, 1500);
+            };
+          }
+          
+          if (group.admin_id === user.id) {
+            const deleteBtn = document.getElementById(`delete-${group.id}`);
+            if (deleteBtn) {
+              deleteBtn.onclick = (e) => {
+                e.stopPropagation();
+                selectedGroup = groupData;
+                deleteGroup();
+              };
+            }
+          }
+        }, 0);
+        list.appendChild(card);
+      });
+    }
+
+    function showCreateModal() {
+      document.getElementById('createModal').classList.add('show');
+      document.getElementById('groupName').focus();
+    }
+
+    function closeCreateModal() {
+      document.getElementById('createModal').classList.remove('show');
+      document.getElementById('groupName').value = '';
+      document.getElementById('createError').style.display = 'none';
+    }
+
+    async function createGroup() {
+      const name = document.getElementById('groupName').value.trim();
+      const errorDiv = document.getElementById('createError');
+      
+      if (!name) {
+        errorDiv.textContent = 'الرجاء إدخال اسم المجموعة';
+        errorDiv.style.display = 'block';
+        return;
+      }
+      
+      try {
+        const response = await fetch('/api/groups', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ name, userId: user.id })
+        });
+        
+        const result = await response.json();
+        
+        if (response.ok) {
+          closeCreateModal();
+          loadGroups();
+          showGroupInfo(result.group);
+        } else {
+          errorDiv.textContent = result.error;
+          errorDiv.style.display = 'block';
+        }
+      } catch (error) {
+        errorDiv.textContent = 'خطأ في الاتصال بالخادم';
+        errorDiv.style.display = 'block';
+      }
+    }
+
+    function showJoinModal() {
+      document.getElementById('joinModal').classList.add('show');
+      document.getElementById('inviteCode').focus();
+    }
+
+    function closeJoinModal() {
+      document.getElementById('joinModal').classList.remove('show');
+      document.getElementById('inviteCode').value = '';
+      document.getElementById('joinError').style.display = 'none';
+    }
+
+    async function joinGroup() {
+      const inviteCode = document.getElementById('inviteCode').value.trim().toUpperCase();
+      const errorDiv = document.getElementById('joinError');
+      
+      if (!inviteCode) {
+        errorDiv.textContent = 'الرجاء إدخال كود الدعوة';
+        errorDiv.style.display = 'block';
+        return;
+      }
+      
+      try {
+        const response = await fetch('/api/groups/join', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ inviteCode, userId: user.id })
+        });
+        
+        const result = await response.json();
+        
+        if (response.ok) {
+          closeJoinModal();
+          loadGroups();
+        } else {
+          errorDiv.textContent = result.error;
+          errorDiv.style.display = 'block';
+        }
+      } catch (error) {
+        errorDiv.textContent = 'خطأ في الاتصال بالخادم';
+        errorDiv.style.display = 'block';
+      }
+    }
+
+    function showGroupInfo(group) {
+      selectedGroup = group;
+      document.getElementById('infoGroupName').textContent = group.name;
+      document.getElementById('infoInviteCode').textContent = group.invite_code;
+      document.getElementById('infoModal').classList.add('show');
+    }
+
+    function closeInfoModal() {
+      document.getElementById('infoModal').classList.remove('show');
+      selectedGroup = null;
+    }
+
+    function copyInviteCode() {
+      const code = document.getElementById('infoInviteCode').textContent;
+      navigator.clipboard.writeText(code);
+      alert('تم نسخ كود الدعوة!');
+    }
+
+    function openGroup() {
+      if (selectedGroup) {
+        localStorage.setItem('currentGroup', JSON.stringify(selectedGroup));
+        window.location.href = '/';
+      }
+    }
+
+    async function deleteGroup() {
+      if (!selectedGroup) return;
+      
+      try {
+        const response = await fetch(`/api/groups/${selectedGroup.id}/members`);
+        const result = await response.json();
+        
+        if (response.ok) {
+          const otherMembers = result.members.filter(m => m.user_id !== user.id);
+          
+          if (otherMembers.length > 0) {
+            showTransferModal(otherMembers);
+          } else {
+            if (confirm('هل أنت متأكد من حذف المجموعة؟')) {
+              await performDelete();
+            }
+          }
+        }
+      } catch (error) {
+        alert('خطأ في الاتصال بالخادم');
+      }
+    }
+
+    function showTransferModal(members) {
+      const membersList = document.getElementById('membersList');
+      membersList.innerHTML = '';
+      
+      members.forEach(member => {
+        const div = document.createElement('div');
+        div.style.cssText = 'background: rgba(255, 255, 255, 0.05); padding: 12px; border-radius: 8px; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; border: 1px solid rgba(255, 255, 255, 0.1);';
+        div.innerHTML = `
+          <span style="color: #ffffff;">${member.name}</span>
+          <button onclick="transferAndDelete(${member.user_id})" style="padding: 6px 12px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border: none; border-radius: 6px; cursor: pointer; font-size: 13px; font-family: 'Cairo', sans-serif;">تحويل وحذف</button>
+        `;
+        membersList.appendChild(div);
+      });
+      
+      closeInfoModal();
+      document.getElementById('transferModal').classList.add('show');
+    }
+
+    function closeTransferModal() {
+      document.getElementById('transferModal').classList.remove('show');
+    }
+
+    async function transferAndDelete(newAdminId) {
+      try {
+        const response = await fetch(`/api/groups/${selectedGroup.id}/transfer`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ newAdminId })
+        });
+        
+        if (response.ok) {
+          await performDelete();
+        } else {
+          alert('فشل تحويل المسؤولية');
+        }
+      } catch (error) {
+        alert('خطأ في الاتصال بالخادم');
+      }
+    }
+
+    async function performDelete() {
+      try {
+        const response = await fetch(`/api/groups/${selectedGroup.id}`, {
+          method: 'DELETE',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ userId: user.id })
+        });
+        
+        if (response.ok) {
+          closeTransferModal();
+          closeInfoModal();
+          loadGroups();
+          alert('تم حذف المجموعة بنجاح');
+        } else {
+          alert('فشل حذف المجموعة');
+        }
+      } catch (error) {
+        alert('خطأ في الاتصال بالخادم');
+      }
+    }
+
+    async function quickJoinGroup() {
+      const inviteCode = document.getElementById('quickInviteCode').value.trim().toUpperCase();
+      
+      if (!inviteCode) {
+        alert('الرجاء إدخال كود الدعوة');
+        return;
+      }
+      
+      try {
+        const response = await fetch('/api/groups/join', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ inviteCode, userId: user.id })
+        });
+        
+        const result = await response.json();
+        
+        if (response.ok) {
+          document.getElementById('quickInviteCode').value = '';
+          loadGroups();
+          alert('تم الانضمام بنجاح!');
+        } else {
+          alert(result.error);
+        }
+      } catch (error) {
+        alert('خطأ في الاتصال بالخادم');
+      }
+    }
+
+    loadGroups();
+  </script>
+  <script src="snake-animation.js"></script>
+</body>
+</html>

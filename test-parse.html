@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head><title>Test</title></head>
+<body>
+<script>
+function parseCellId(cellId) {
+    const match = cellId.match(/^([A-Z]+)(\d+)$/);
+    if (!match) return null;
+    
+    let col = 0;
+    const letters = match[1];
+    for (let i = 0; i < letters.length; i++) {
+        col = col * 26 + (letters.charCodeAt(i) - 64);
+    }
+    col--; // Convert to 0-based
+    
+    const row = parseInt(match[2]) - 1;
+    return { row, col };
+}
+
+const aa1 = parseCellId('AA1');
+const z1 = parseCellId('Z1');
+const ab1 = parseCellId('AB1');
+
+console.log('AA1: row=' + aa1.row + ', col=' + aa1.col);
+console.log('Z1: row=' + z1.row + ', col=' + z1.col);
+console.log('AB1: row=' + ab1.row + ', col=' + ab1.col);
+</script>
+</body>
+</html>

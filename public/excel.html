@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Excel التعاوني</title>
+    <link rel="stylesheet" href="excel.css">
+    <style>
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+    </style>
+</head>
+<body>
+    <div class="excel-container">
+        <div class="excel-toolbar">
+            <div class="toolbar-section">
+                <button id="excel-back" title="العودة"><i class="fas fa-arrow-right"></i> العودة</button>
+                <button id="excel-save" title="حفظ"><i class="fas fa-save"></i></button>
+                <button id="excel-load" title="تحميل"><i class="fas fa-folder-open"></i></button>
+                <button id="excel-export" title="تصدير CSV"><i class="fas fa-file-csv"></i></button>
+            </div>
+            <div class="toolbar-section">
+                <button id="excel-undo" title="تراجع"><i class="fas fa-undo"></i></button>
+                <button id="excel-redo" title="إعادة"><i class="fas fa-redo"></i></button>
+            </div>
+            <div class="toolbar-section">
+                <button id="excel-bold" title="عريض"><i class="fas fa-bold"></i></button>
+                <button id="excel-italic" title="مائل"><i class="fas fa-italic"></i></button>
+                <div class="color-picker-wrapper">
+                    <button id="text-color-btn" class="color-btn" title="لون النص">
+                        <i class="fas fa-font"></i>
+                        <span class="color-indicator" id="text-color-indicator"></span>
+                    </button>
+                    <div class="color-palette hidden" id="text-color-palette"></div>
+                </div>
+                <div class="color-picker-wrapper">
+                    <button id="bg-color-btn" class="color-btn" title="لون الخلفية">
+                        <i class="fas fa-fill-drip"></i>
+                        <span class="color-indicator" id="bg-color-indicator" style="background:#ffffff"></span>
+                    </button>
+                    <div class="color-palette hidden" id="bg-color-palette"></div>
+                </div>
+            </div>
+            <div class="toolbar-section">
+                <button id="excel-align-right" class="align-btn active" data-align="right" title="محاذاة لليمين"><i class="fas fa-align-right"></i></button>
+                <button id="excel-align-center" class="align-btn" data-align="center" title="محاذاة للوسط"><i class="fas fa-align-center"></i></button>
+                <button id="excel-align-left" class="align-btn" data-align="left" title="محاذاة لليسار"><i class="fas fa-align-left"></i></button>
+            </div>
+            <div class="toolbar-section">
+                <button id="excel-valign-top" class="valign-btn" data-valign="top" title="محاذاة لأعلى"><i class="fas fa-arrow-up"></i></button>
+                <button id="excel-valign-middle" class="valign-btn active" data-valign="middle" title="محاذاة للوسط"><i class="fas fa-arrows-alt-v"></i></button>
+                <button id="excel-valign-bottom" class="valign-btn" data-valign="bottom" title="محاذاة لأسفل"><i class="fas fa-arrow-down"></i></button>
+            </div>
+            <div class="toolbar-section">
+                <select id="excel-font-family">
+                    <option value="Cairo">Cairo</option>
+                    <option value="Arial">Arial</option>
+                    <option value="Tahoma">Tahoma</option>
+                    <option value="Courier New">Courier New</option>
+                    <option value="Times New Roman">Times New Roman</option>
+                </select>
+                <select id="excel-font-size">
+                    <option value="12">12</option>
+                    <option value="14" selected>14</option>
+                    <option value="16">16</option>
+                    <option value="18">18</option>
+                    <option value="20">20</option>
+                    <option value="24">24</option>
+                </select>
+            </div>
+            <div class="toolbar-section">
+                <button id="excel-copy" title="نسخ"><i class="fas fa-copy"></i></button>
+                <button id="excel-paste" title="لصق"><i class="fas fa-paste"></i></button>
+                <button id="excel-cut" title="قص"><i class="fas fa-cut"></i></button>
+                <button id="excel-format-painter" title="نسخ التنسيق"><i class="fas fa-paint-brush"></i></button>
+            </div>
+            <div class="toolbar-section">
+                <button id="excel-find" title="بحث"><i class="fas fa-search"></i></button>
+                <button id="excel-replace" title="استبدال"><i class="fas fa-exchange-alt"></i></button>
+            </div>
+            <div class="toolbar-section">
+                <button id="excel-add-row" title="إضافة صف"><i class="fas fa-plus"></i> صف</button>
+                <button id="excel-add-col" title="إضافة عمود"><i class="fas fa-plus"></i> عمود</button>
+            </div>
+            <div class="toolbar-section">
+                <button id="excel-merge" title="دمج الخلايا"><i class="fas fa-object-group"></i></button>
+                <button id="excel-borders" title="حدود الخلية"><i class="fas fa-border-all"></i></button>
+            </div>
+            <div class="toolbar-section">
+                <button id="excel-increase-decimal" title="زيادة المنازل العشرية"><i class="fas fa-plus-circle"></i> .0</button>
+                <button id="excel-decrease-decimal" title="تقليل المنازل العشرية"><i class="fas fa-minus-circle"></i> .0</button>
+            </div>
+            <div class="toolbar-section">
+                <button id="excel-filter" title="إنشاء فلتر"><i class="fas fa-filter"></i></button>
+            </div>
+            <div class="toolbar-section">
+                <span id="save-status" style="color: rgba(255,255,255,0.7); font-size: 13px;"></span>
+            </div>
+        </div>
+        
+        <div class="excel-formula-bar">
+            <span class="cell-ref" id="cell-ref">A1</span>
+            <input type="text" id="formula-input" placeholder="أدخل قيمة أو صيغة (=SUM(A1:A5))" dir="ltr" style="text-align: left;">
+        </div>
+        
+        <div class="excel-sheet-container">
+            <div class="excel-sheet" id="excel-sheet">
+                <!-- سيتم إنشاء الجدول هنا -->
+            </div>
+            <div class="add-more-rows" id="add-more-rows">
+                <span>مزيد من الصفوف</span>
+                <input type="number" id="rows-count-input" min="1" max="100" value="10" placeholder="عدد الصفوف">
+            </div>
+        </div>
+        
+        <div class="excel-tabs-container">
+            <div class="excel-tabs" id="excel-tabs">
+                <div class="excel-tab active" data-sheet-id="1">
+                    <span class="tab-name">Sheet1</span>
+                    <button class="tab-menu-btn">⋮</button>
+                </div>
+                <button class="excel-add-tab" id="excel-add-tab" title="إضافة تبويب جديد">+</button>
+            </div>
+        </div>
+        
+        <div class="excel-status">
+            <span id="excel-users">المستخدمون: 1</span>
+            <span id="excel-cell-info"></span>
+        </div>
+    </div>
+    
+    <!-- Find/Replace Modal -->
+    <div id="find-modal" class="excel-modal">
+        <div class="modal-content">
+            <h3>بحث واستبدال</h3>
+            <input type="text" id="find-text" placeholder="بحث عن...">
+            <input type="text" id="replace-text" placeholder="استبدال بـ...">
+            <div class="modal-buttons">
+                <button id="find-next">التالي</button>
+                <button id="replace-one">استبدال</button>
+                <button id="replace-all">استبدال الكل</button>
+                <button id="close-find">إغلاق</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Save/Load Modal -->
+    <div id="save-modal" class="excel-modal">
+        <div class="modal-content">
+            <h3>حفظ المشروع</h3>
+            <input type="text" id="save-name" placeholder="اسم المشروع">
+            <div id="existing-projects" style="max-height: 200px; overflow-y: auto; margin: 15px 0;"></div>
+            <div class="modal-buttons">
+                <button id="confirm-save" type="button">حفظ</button>
+                <button id="cancel-save" type="button">إلغاء</button>
+            </div>
+        </div>
+    </div>
+    
+    <div id="load-modal" class="excel-modal">
+        <div class="modal-content">
+            <h3>تحميل مشروع</h3>
+            <div id="saved-sheets-list"></div>
+            <div class="modal-buttons">
+                <button id="close-load">إغلاق</button>
+            </div>
+        </div>
+    </div>
+    
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/js/all.min.js"></script>
+    <script src="excel.js"></script>
+</body>
+</html>
+
+        <div class="excel-status">
+            <span id="excel-users">المستخدمون: 1</span>
+            <span id="excel-cell-info"></span>
+        </div>

@@ -1,0 +1,1285 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+body {
+    font-family: 'Cairo', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #f8f9fa;
+}
+
+.excel-container {
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: white;
+    z-index: 9999;
+}
+
+.excel-toolbar {
+    display: flex;
+    gap: 15px;
+    padding: 12px 20px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.toolbar-section {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    padding: 0 10px;
+    border-left: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.toolbar-section:first-child {
+    border-left: none;
+}
+
+.excel-toolbar button {
+    padding: 8px 12px;
+    background: rgba(255, 255, 255, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 6px;
+    color: white;
+    cursor: pointer;
+    font-size: 14px;
+    transition: all 0.3s;
+    font-family: 'Cairo', sans-serif;
+}
+
+.excel-toolbar button:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: translateY(-2px);
+}
+
+.excel-toolbar button:active {
+    transform: translateY(0);
+}
+
+.align-btn, .valign-btn {
+    padding: 8px 12px;
+    background: rgba(255, 255, 255, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 6px;
+    color: white;
+    cursor: pointer;
+    font-size: 14px;
+    transition: all 0.3s;
+}
+
+.align-btn.active, .valign-btn.active {
+    background: rgba(255, 255, 255, 0.4);
+    border-color: rgba(255, 255, 255, 0.6);
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+}
+
+.align-btn:hover, .valign-btn:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: translateY(-2px);
+}
+
+.color-picker-wrapper {
+    position: relative;
+}
+
+.color-btn {
+    position: relative;
+    padding: 8px 12px;
+    background: rgba(255, 255, 255, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 6px;
+    color: white;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.color-btn:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: translateY(-2px);
+}
+
+.color-indicator {
+    position: absolute;
+    bottom: 2px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 20px;
+    height: 3px;
+    background: #000;
+    border-radius: 2px;
+}
+
+.color-palette {
+    position: absolute;
+    top: 45px;
+    right: 0;
+    background: white;
+    border-radius: 8px;
+    padding: 10px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    display: grid;
+    grid-template-columns: repeat(8, 30px);
+    gap: 5px;
+    z-index: 1000;
+}
+
+.color-palette.hidden {
+    display: none;
+}
+
+.color-option {
+    width: 30px;
+    height: 30px;
+    border-radius: 4px;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: all 0.2s;
+}
+
+.color-option:hover {
+    transform: scale(1.1);
+    border-color: #667eea;
+}
+
+.excel-toolbar input[type="color"] {
+    width: 40px;
+    height: 35px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-radius: 6px;
+    cursor: pointer;
+    background: none;
+}
+
+.excel-toolbar select {
+    padding: 8px 12px;
+    background: rgba(255, 255, 255, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 6px;
+    color: white;
+    cursor: pointer;
+    font-size: 14px;
+    font-family: 'Cairo', sans-serif;
+}
+
+.excel-toolbar select option {
+    background: #667eea;
+    color: white;
+}
+
+.excel-formula-bar {
+    display: flex;
+    gap: 10px;
+    padding: 10px 20px;
+    background: #f8f9fa;
+    border-bottom: 1px solid #e0e0e0;
+    align-items: center;
+}
+
+.cell-ref {
+    font-weight: bold;
+    color: white;
+    min-width: 70px;
+    padding: 10px 15px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-radius: 8px;
+    text-align: center;
+    box-shadow: 
+        0 4px 12px rgba(102, 126, 234, 0.3),
+        inset 0 0 20px rgba(255, 255, 255, 0.1);
+    transition: all 0.3s ease;
+    animation: cellRefPulse 2s ease-in-out infinite;
+}
+
+@keyframes cellRefPulse {
+    0%, 100% {
+        box-shadow: 
+            0 4px 12px rgba(102, 126, 234, 0.3),
+            inset 0 0 20px rgba(255, 255, 255, 0.1);
+    }
+    50% {
+        box-shadow: 
+            0 6px 20px rgba(102, 126, 234, 0.5),
+            inset 0 0 30px rgba(255, 255, 255, 0.2);
+    }
+}
+
+.cell-ref:hover {
+    transform: translateY(-2px);
+    box-shadow: 
+        0 6px 20px rgba(102, 126, 234, 0.5),
+        inset 0 0 30px rgba(255, 255, 255, 0.2);
+}
+
+#formula-input {
+    flex: 1;
+    padding: 10px 18px;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    font-size: 14px;
+    font-family: 'Courier New', monospace;
+    transition: all 0.3s ease;
+    background: white;
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+#formula-input:focus {
+    outline: none;
+    border-color: #667eea;
+    box-shadow: 
+        inset 0 2px 4px rgba(0, 0, 0, 0.05),
+        0 0 0 3px rgba(102, 126, 234, 0.1),
+        0 4px 12px rgba(102, 126, 234, 0.2);
+    transform: translateY(-1px);
+}
+
+.excel-sheet-container {
+    flex: 1;
+    overflow: auto;
+    background: #f8f9fa;
+    position: relative;
+}
+
+.excel-sheet {
+    display: inline-block;
+    min-width: 100%;
+}
+
+.add-more-rows {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 15px;
+    background: linear-gradient(135deg, rgba(102, 126, 234, 0.05) 0%, rgba(118, 75, 162, 0.05) 100%);
+    border-top: 2px dashed #667eea;
+    margin: 10px 20px;
+    border-radius: 8px;
+    transition: all 0.3s;
+}
+
+.add-more-rows:hover {
+    background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.2);
+}
+
+.add-more-rows span {
+    font-size: 14px;
+    font-weight: 600;
+    color: #667eea;
+    cursor: pointer;
+}
+
+.add-more-rows input {
+    width: 80px;
+    padding: 8px 12px;
+    border: 2px solid #667eea;
+    border-radius: 6px;
+    font-size: 14px;
+    font-family: 'Cairo', sans-serif;
+    text-align: center;
+    transition: all 0.3s;
+    cursor: text;
+}
+
+.add-more-rows input:focus {
+    outline: none;
+    border-color: #764ba2;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.add-more-rows input:hover {
+    border-color: #764ba2;
+}
+
+.excel-table {
+    border-collapse: collapse;
+    background: white;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.excel-table th {
+    background: #667eea;
+    color: white;
+    padding: 10px;
+    font-weight: 600;
+    text-align: center;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    min-width: 100px;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    user-select: none;
+    position: relative;
+    cursor: pointer;
+    transition: all 0.3s;
+    animation: shimmer 3s infinite;
+}
+
+@keyframes shimmer {
+    0%, 100% { box-shadow: 0 0 5px rgba(102, 126, 234, 0.3); }
+    50% { box-shadow: 0 0 15px rgba(102, 126, 234, 0.6), inset 0 0 10px rgba(255, 255, 255, 0.1); }
+}
+
+.excel-table th:hover {
+    background: linear-gradient(135deg, #7c8ef5 0%, #8b7cc3 100%);
+    transform: translateY(-2px);
+    box-shadow: 
+        0 6px 20px rgba(102, 126, 234, 0.5),
+        inset 0 0 20px rgba(255, 255, 255, 0.2);
+}
+
+.excel-table th:first-child {
+    min-width: 50px;
+    cursor: default;
+}
+
+.excel-table td {
+    border: 1px solid #e0e0e0;
+    padding: 0 !important;
+    min-width: 100px;
+    width: 100px;
+    height: 35px !important;
+    min-height: 35px !important;
+    max-height: 35px !important;
+    position: relative;
+    background: white;
+    transition: all 0.2s ease;
+    cursor: pointer;
+    overflow: hidden !important;
+    user-select: none;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    vertical-align: top;
+    line-height: 35px;
+}
+
+.excel-table td:hover:not(:first-child) {
+    background: rgba(102, 126, 234, 0.03);
+    box-shadow: inset 0 0 0 1px rgba(102, 126, 234, 0.2);
+}
+
+.excel-table tbody tr {
+    height: 35px !important;
+    max-height: 35px !important;
+}
+
+.excel-table td:first-child {
+    background: #667eea;
+    color: white;
+    font-weight: 600;
+    text-align: center;
+    min-width: 50px;
+    user-select: none;
+    position: relative;
+    cursor: pointer;
+    transition: all 0.3s;
+    animation: shimmer 3s infinite;
+}
+
+.excel-table td:first-child:hover {
+    background: linear-gradient(135deg, #7c8ef5 0%, #8b7cc3 100%);
+    transform: translateX(3px);
+    box-shadow: 
+        3px 0 15px rgba(102, 126, 234, 0.5),
+        inset 0 0 20px rgba(255, 255, 255, 0.2);
+}
+
+.excel-table td.selected {
+    background: linear-gradient(135deg, rgba(102, 126, 234, 0.08) 0%, rgba(118, 75, 162, 0.08) 100%);
+    box-shadow: inset 0 0 0 2.5px #667eea, inset 0 0 20px rgba(102, 126, 234, 0.15);
+    position: relative;
+    z-index: 1;
+    animation: cellSelectPulse 0.3s ease-out;
+}
+
+@keyframes cellSelectPulse {
+    0% {
+        transform: scale(0.98);
+        box-shadow: inset 0 0 0 1px #667eea;
+    }
+    50% {
+        transform: scale(1.02);
+        box-shadow: inset 0 0 0 3px #667eea, inset 0 0 25px rgba(102, 126, 234, 0.25);
+    }
+    100% {
+        transform: scale(1);
+        box-shadow: inset 0 0 0 2.5px #667eea, inset 0 0 20px rgba(102, 126, 234, 0.15);
+    }
+}
+
+/* Selection overlay */
+.selection-overlay {
+    position: absolute;
+    border: 3px solid #667eea;
+    background: linear-gradient(135deg, rgba(102, 126, 234, 0.05) 0%, rgba(118, 75, 162, 0.05) 100%);
+    pointer-events: none;
+    z-index: 100;
+    box-sizing: border-box;
+    box-shadow: 
+        0 0 0 1px rgba(255, 255, 255, 0.5),
+        0 4px 20px rgba(102, 126, 234, 0.3),
+        inset 0 0 30px rgba(102, 126, 234, 0.1);
+    animation: overlayGlow 2s ease-in-out infinite;
+}
+
+@keyframes overlayGlow {
+    0%, 100% {
+        box-shadow: 
+            0 0 0 1px rgba(255, 255, 255, 0.5),
+            0 4px 20px rgba(102, 126, 234, 0.3),
+            inset 0 0 30px rgba(102, 126, 234, 0.1);
+    }
+    50% {
+        box-shadow: 
+            0 0 0 1px rgba(255, 255, 255, 0.7),
+            0 6px 30px rgba(102, 126, 234, 0.5),
+            inset 0 0 40px rgba(102, 126, 234, 0.15);
+    }
+}
+
+/* Fill handle */
+.fill-handle {
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border: 2px solid white;
+    bottom: -9px;
+    right: -9px;
+    cursor: crosshair;
+    pointer-events: auto;
+    z-index: 101;
+    box-shadow: 
+        0 3px 12px rgba(102, 126, 234, 0.6),
+        0 0 0 3px rgba(102, 126, 234, 0.2);
+    border-radius: 50%;
+    transition: all 0.2s ease;
+    animation: handlePulse 2s ease-in-out infinite;
+}
+
+@keyframes handlePulse {
+    0%, 100% {
+        transform: scale(1);
+        box-shadow: 
+            0 3px 12px rgba(102, 126, 234, 0.6),
+            0 0 0 3px rgba(102, 126, 234, 0.2);
+    }
+    50% {
+        transform: scale(1.1);
+        box-shadow: 
+            0 4px 16px rgba(102, 126, 234, 0.8),
+            0 0 0 5px rgba(102, 126, 234, 0.3);
+    }
+}
+
+.fill-handle:hover {
+    background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+    width: 22px;
+    height: 22px;
+    bottom: -11px;
+    right: -11px;
+    box-shadow: 
+        0 5px 20px rgba(118, 75, 162, 0.8),
+        0 0 0 4px rgba(118, 75, 162, 0.3);
+    transform: scale(1.15);
+}
+
+.fill-handle:active {
+    transform: scale(0.95);
+    box-shadow: 
+        0 2px 8px rgba(102, 126, 234, 0.8),
+        0 0 0 2px rgba(102, 126, 234, 0.4);
+}
+
+/* Fill preview */
+.fill-preview {
+    position: absolute;
+    border: 3px dashed #667eea;
+    background: linear-gradient(135deg, rgba(102, 126, 234, 0.12) 0%, rgba(118, 75, 162, 0.12) 100%);
+    pointer-events: none;
+    z-index: 99;
+    box-shadow: 
+        inset 0 0 30px rgba(102, 126, 234, 0.2),
+        0 0 15px rgba(102, 126, 234, 0.3);
+    animation: previewPulse 1s ease-in-out infinite;
+}
+
+@keyframes previewPulse {
+    0%, 100% {
+        opacity: 0.8;
+        border-color: #667eea;
+    }
+    50% {
+        opacity: 1;
+        border-color: #764ba2;
+    }
+}
+
+.excel-table td.editing {
+    background: linear-gradient(135deg, rgba(78, 205, 196, 0.05) 0%, rgba(102, 126, 234, 0.05) 100%);
+    border: 3px solid #4ecdc4;
+    box-shadow: 
+        0 0 0 2px rgba(78, 205, 196, 0.2),
+        0 4px 20px rgba(78, 205, 196, 0.3),
+        inset 0 0 30px rgba(78, 205, 196, 0.1);
+    animation: editingPulse 1.5s ease-in-out infinite;
+}
+
+@keyframes editingPulse {
+    0%, 100% {
+        box-shadow: 
+            0 0 0 2px rgba(78, 205, 196, 0.2),
+            0 4px 20px rgba(78, 205, 196, 0.3),
+            inset 0 0 30px rgba(78, 205, 196, 0.1);
+    }
+    50% {
+        box-shadow: 
+            0 0 0 3px rgba(78, 205, 196, 0.4),
+            0 6px 30px rgba(78, 205, 196, 0.5),
+            inset 0 0 40px rgba(78, 205, 196, 0.15);
+    }
+}
+
+.cell-input {
+    border: none !important;
+    padding: 8px !important;
+    font-size: 14px;
+    font-family: 'Cairo', sans-serif;
+    background: white;
+    text-align: inherit;
+    box-sizing: border-box !important;
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    overflow: hidden !important;
+    line-height: normal !important;
+    resize: none !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+}
+
+.cell-input:focus {
+    outline: none !important;
+}
+
+.cell-content {
+    padding: 8px;
+    height: 35px !important;
+    max-height: 35px !important;
+    cursor: cell;
+    width: 100%;
+    max-width: 100%;
+    overflow: hidden !important;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    user-select: none;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    box-sizing: border-box;
+}
+
+.cell-content.formula {
+    font-family: 'Courier New', monospace;
+    color: #667eea;
+}
+
+.cell-editor {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: white;
+    border: 2px solid #4ecdc4;
+    z-index: 100;
+}
+
+.cell-editor input {
+    width: 100%;
+    height: 100%;
+    border: none;
+    padding: 8px;
+    font-size: 14px;
+    font-family: 'Cairo', sans-serif;
+}
+
+.cell-editor input:focus {
+    outline: none;
+}
+
+.user-cursor {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border: 3px solid;
+    pointer-events: none;
+    z-index: 50;
+    animation: cursorPulse 2s ease-in-out infinite;
+    box-shadow: 
+        inset 0 0 20px currentColor,
+        0 0 15px currentColor;
+    opacity: 0.7;
+}
+
+.user-cursor-label {
+    position: absolute;
+    top: -30px;
+    right: 0;
+    background: inherit;
+    color: white;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+    box-shadow: 
+        0 4px 12px rgba(0,0,0,0.3),
+        0 0 0 2px rgba(255, 255, 255, 0.3);
+    animation: labelFloat 2s ease-in-out infinite;
+}
+
+@keyframes cursorPulse {
+    0%, 100% { 
+        opacity: 0.7;
+        border-width: 3px;
+    }
+    50% { 
+        opacity: 0.9;
+        border-width: 4px;
+    }
+}
+
+@keyframes labelFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-3px);
+    }
+}
+
+.excel-tabs-container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 20px;
+    background: #f8f9fa;
+    border-top: 1px solid #e0e0e0;
+    overflow-x: auto;
+}
+
+.excel-tabs {
+    display: flex;
+    gap: 5px;
+    flex: 1;
+    overflow-x: auto;
+}
+
+.excel-tab {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    background: #f8f9fa;
+    border: none;
+    border-radius: 8px 8px 0 0;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    user-select: none;
+    white-space: nowrap;
+    position: relative;
+    color: #666;
+    font-size: 13px;
+    margin-left: 2px;
+}
+
+.excel-tab:hover {
+    background: #e9ecef;
+    color: #333;
+}
+
+.excel-tab.active {
+    background: white;
+    color: #667eea;
+    font-weight: 600;
+    box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.08);
+    border-bottom: 3px solid #667eea;
+}
+
+.tab-name {
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.tab-menu-btn {
+    background: none;
+    border: none;
+    color: inherit;
+    cursor: pointer;
+    font-size: 16px;
+    padding: 4px 6px;
+    opacity: 0.7;
+    border-radius: 3px;
+    transition: all 0.2s;
+    min-width: 20px;
+    text-align: center;
+}
+
+.tab-menu-btn:hover {
+    opacity: 1;
+    background: rgba(255, 255, 255, 0.2);
+    transform: scale(1.1);
+}
+
+.excel-add-tab {
+    width: 30px;
+    height: 30px;
+    background: white;
+    border: 1px solid #e0e0e0;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 18px;
+    color: #667eea;
+    transition: all 0.3s;
+}
+
+.excel-add-tab:hover {
+    background: #667eea;
+    color: white;
+}
+
+.tab-context-menu {
+    position: fixed;
+    background: white;
+    border: 2px solid rgba(102, 126, 234, 0.2);
+    border-radius: 12px;
+    box-shadow: 
+        0 8px 32px rgba(0, 0, 0, 0.15),
+        0 0 0 1px rgba(255, 255, 255, 0.5),
+        inset 0 0 20px rgba(102, 126, 234, 0.05);
+    padding: 8px 0;
+    z-index: 10000;
+    min-width: 160px;
+    backdrop-filter: blur(10px);
+    animation: menuSlideIn 0.2s ease-out;
+}
+
+.tab-context-menu button {
+    width: 100%;
+    padding: 10px 18px;
+    background: none;
+    border: none;
+    text-align: right;
+    cursor: pointer;
+    font-family: 'Cairo', sans-serif;
+    font-size: 13px;
+    transition: all 0.2s ease;
+    color: #333;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-direction: row-reverse;
+    position: relative;
+}
+
+.tab-context-menu button::before {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 0;
+    height: 80%;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 0 4px 4px 0;
+    transition: width 0.3s ease;
+}
+
+.tab-context-menu button i {
+    color: #667eea;
+    font-size: 15px;
+    transition: all 0.2s ease;
+    z-index: 1;
+}
+
+.tab-context-menu button:hover {
+    background: linear-gradient(135deg, rgba(102, 126, 234, 0.08) 0%, rgba(118, 75, 162, 0.08) 100%);
+    color: #667eea;
+    padding-right: 22px;
+}
+
+.tab-context-menu button:hover::before {
+    width: 4px;
+}
+
+.tab-context-menu button:hover i {
+    transform: scale(1.15);
+    color: #764ba2;
+}
+
+.tab-context-menu button:active {
+    transform: scale(0.98);
+    background: linear-gradient(135deg, rgba(102, 126, 234, 0.15) 0%, rgba(118, 75, 162, 0.15) 100%);
+}
+
+.excel-status {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 20px;
+    background: #f8f9fa;
+    border-top: 1px solid #e0e0e0;
+    font-size: 13px;
+    color: #666;
+}
+
+#excel-users {
+    font-weight: 600;
+    color: #667eea;
+}
+
+.excel-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 10000;
+}
+
+.excel-modal.show {
+    display: flex;
+}
+
+.modal-content {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    min-width: 400px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    z-index: 10001;
+    position: relative;
+}
+
+.modal-content h3 {
+    margin-bottom: 20px;
+    color: #333;
+    font-size: 20px;
+}
+
+.modal-content input {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 15px;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    font-size: 14px;
+    font-family: 'Cairo', sans-serif;
+}
+
+.modal-content input:focus {
+    outline: none;
+    border-color: #667eea;
+}
+
+.modal-buttons {
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+}
+
+.modal-buttons button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    transition: all 0.3s;
+    font-family: 'Cairo', sans-serif;
+    pointer-events: auto;
+}
+
+.modal-buttons button:first-child {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+}
+
+.modal-buttons button.delete-btn {
+    background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%) !important;
+    color: white !important;
+}
+
+.modal-buttons button:first-child:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+}
+
+.modal-buttons button:not(:first-child) {
+    background: #f8f9fa;
+    color: #666;
+}
+
+.modal-buttons button:not(:first-child):hover {
+    background: #e9ecef;
+}
+
+#saved-sheets-list {
+    max-height: 300px;
+    overflow-y: auto;
+    margin-bottom: 15px;
+}
+
+.sheet-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px;
+    margin-bottom: 8px;
+    background: #f8f9fa;
+    border-radius: 8px;
+    border-right: 4px solid #667eea;
+}
+
+.sheet-item:hover {
+    background: #e9ecef;
+}
+
+.sheet-info {
+    flex: 1;
+}
+
+.sheet-name {
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 4px;
+}
+
+.sheet-date {
+    font-size: 12px;
+    color: #999;
+}
+
+.sheet-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.sheet-actions button {
+    padding: 6px 12px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 12px;
+    transition: all 0.3s;
+    font-family: 'Cairo', sans-serif;
+}
+
+.sheet-load-btn {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+}
+
+.sheet-delete-btn {
+    background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%);
+    color: white;
+}
+
+.sheet-actions button:hover {
+    transform: translateY(-2px);
+}
+
+.highlight-cell {
+    background: linear-gradient(135deg, #fff3cd 0%, #ffe8a1 100%) !important;
+    box-shadow: 
+        inset 0 0 0 3px #ffc107,
+        inset 0 0 30px rgba(255, 193, 7, 0.3),
+        0 4px 20px rgba(255, 193, 7, 0.4) !important;
+    animation: highlightPulse 2s ease infinite;
+    position: relative;
+    z-index: 10;
+}
+
+@keyframes highlightPulse {
+    0%, 100% {
+        background: linear-gradient(135deg, #fff3cd 0%, #ffe8a1 100%);
+        box-shadow: 
+            inset 0 0 0 3px #ffc107,
+            inset 0 0 30px rgba(255, 193, 7, 0.3),
+            0 4px 20px rgba(255, 193, 7, 0.4);
+    }
+    50% {
+        background: linear-gradient(135deg, #ffe8a1 0%, #ffd54f 100%);
+        box-shadow: 
+            inset 0 0 0 4px #ffc107,
+            inset 0 0 40px rgba(255, 193, 7, 0.5),
+            0 6px 30px rgba(255, 193, 7, 0.6);
+    }
+}
+
+/* Scrollbar styling */
+.excel-sheet-container::-webkit-scrollbar {
+    width: 12px;
+    height: 12px;
+}
+
+.excel-sheet-container::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+
+.excel-sheet-container::-webkit-scrollbar-thumb {
+    background: #c1c1c1;
+    border-radius: 6px;
+}
+
+.excel-sheet-container::-webkit-scrollbar-thumb:hover {
+    background: #a8a8a8;
+}
+
+.excel-context-menu {
+    position: absolute;
+    background: white;
+    border: 2px solid rgba(102, 126, 234, 0.2);
+    border-radius: 12px;
+    box-shadow: 
+        0 8px 32px rgba(0, 0, 0, 0.15),
+        0 0 0 1px rgba(255, 255, 255, 0.5),
+        inset 0 0 20px rgba(102, 126, 234, 0.05);
+    padding: 8px 0;
+    z-index: 10000;
+    min-width: 170px;
+    backdrop-filter: blur(10px);
+    animation: menuSlideIn 0.2s ease-out;
+}
+
+@keyframes menuSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px) scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.excel-context-menu button {
+    width: 100%;
+    padding: 10px 18px;
+    background: none;
+    border: none;
+    text-align: right;
+    cursor: pointer;
+    font-family: 'Cairo', sans-serif;
+    font-size: 13px;
+    transition: all 0.2s ease;
+    color: #333;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-direction: row-reverse;
+    position: relative;
+}
+
+.excel-context-menu button::before {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 0;
+    height: 80%;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 0 4px 4px 0;
+    transition: width 0.3s ease;
+}
+
+.excel-context-menu button i {
+    color: #667eea;
+    font-size: 15px;
+    transition: all 0.2s ease;
+    z-index: 1;
+}
+
+.excel-context-menu button:hover {
+    background: linear-gradient(135deg, rgba(102, 126, 234, 0.08) 0%, rgba(118, 75, 162, 0.08) 100%);
+    color: #667eea;
+    padding-right: 22px;
+}
+
+.excel-context-menu button:hover::before {
+    width: 4px;
+}
+
+.excel-context-menu button:hover i {
+    transform: scale(1.15);
+    color: #764ba2;
+}
+
+.excel-context-menu button:active {
+    transform: scale(0.98);
+    background: linear-gradient(135deg, rgba(102, 126, 234, 0.15) 0%, rgba(118, 75, 162, 0.15) 100%);
+}
+
+.excel-context-menu hr {
+    margin: 8px 12px;
+    border: none;
+    border-top: 2px solid rgba(102, 126, 234, 0.1);
+}
+
+/* تأثيرات إضافية للتحديد المتعدد */
+.excel-table td.selected:first-child {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+    color: white !important;
+    box-shadow: 
+        inset 0 0 0 3px rgba(255, 255, 255, 0.3),
+        3px 0 20px rgba(102, 126, 234, 0.6) !important;
+}
+
+/* تأثير عند السحب للتحديد */
+.excel-table.selecting {
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.excel-table.selecting td:not(:first-child) {
+    cursor: crosshair;
+}
+
+/* تأثير النسخ */
+.excel-table td.copied {
+    animation: copyFlash 0.6s ease;
+}
+
+@keyframes copyFlash {
+    0%, 100% {
+        background: white;
+    }
+    50% {
+        background: linear-gradient(135deg, rgba(76, 175, 80, 0.2) 0%, rgba(102, 187, 106, 0.2) 100%);
+        box-shadow: inset 0 0 0 2px #4caf50;
+    }
+}
+
+/* تأثير القص */
+.excel-table td.cut {
+    opacity: 0.5;
+    border: 2px dashed #ff9800 !important;
+    animation: cutPulse 1s ease-in-out infinite;
+}
+
+@keyframes cutPulse {
+    0%, 100% {
+        opacity: 0.5;
+    }
+    50% {
+        opacity: 0.3;
+    }
+}
+
+/* تأثير اللصق */
+.excel-table td.pasting {
+    animation: pasteFlash 0.5s ease;
+}
+
+@keyframes pasteFlash {
+    0% {
+        transform: scale(0.95);
+        background: rgba(33, 150, 243, 0.3);
+    }
+    50% {
+        transform: scale(1.05);
+        background: rgba(33, 150, 243, 0.5);
+    }
+    100% {
+        transform: scale(1);
+        background: white;
+    }
+}
+
+/* تحسين مظهر الخلايا عند التمرير */
+.excel-table tbody tr:hover td:not(.selected):not(:first-child) {
+    background: rgba(102, 126, 234, 0.02);
+}
+
+/* تأثير التركيز على الخلية النشطة */
+.excel-table td.active-cell {
+    box-shadow: 
+        inset 0 0 0 3px #667eea,
+        inset 0 0 30px rgba(102, 126, 234, 0.2),
+        0 0 20px rgba(102, 126, 234, 0.4) !important;
+    z-index: 5;
+}
+
+.excel-status {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 20px;
+    background: #f8f9fa;
+    border-top: 1px solid #e0e0e0;
+    font-size: 13px;
+    color: #666;
+}
+
+#excel-users {
+    font-weight: 600;
+    color: #667eea;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .excel-toolbar {
+        padding: 8px 10px;
+        gap: 8px;
+    }
+    
+    .toolbar-section {
+        padding: 0 5px;
+    }
+    
+    .excel-toolbar button {
+        padding: 6px 10px;
+        font-size: 12px;
+    }
+    
+    .align-btn, .valign-btn {
+        padding: 6px 10px;
+        font-size: 12px;
+        min-width: 35px;
+    }
+    
+    .excel-formula-bar {
+        padding: 8px 10px;
+    }
+    
+    .modal-content {
+        min-width: 90%;
+        padding: 20px;
+    }
+}
